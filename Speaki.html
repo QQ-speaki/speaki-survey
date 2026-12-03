@@ -320,6 +320,47 @@
       margin-bottom: 14px;
     }
 
+        /* 數據收集階段：只顯示總人數卡時自動置中 */
+    .overview-grid.single-card {
+      grid-template-columns: minmax(0, 460px);
+      justify-content: center;
+    }
+
+    /* 數據收集中預告卡 */
+    .teaser-card {
+      padding: 40px 28px;
+      margin-bottom: 48px;
+      border-radius: 22px;
+      background: var(--glass-bg);
+      border: 1px solid rgba(244, 201, 93, 0.35);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+
+    .teaser-icon {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      line-height: 1;
+    }
+
+    .teaser-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .teaser-desc {
+      max-width: 520px;
+      margin: 0 auto;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+
     .stat-card {
       position: relative;
       padding: 28px 24px;
@@ -590,6 +631,35 @@
       flex-shrink: 0;
     }
 
+    .question-play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      margin-left: 10px;
+      vertical-align: middle;
+      border-radius: 999px;
+      background: var(--berry);
+      border: 1px solid rgba(224, 82, 82, 0.65);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .question-play-btn:hover {
+      background: var(--berry);
+      border-color: var(--berry);
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(224, 82, 82, 0.55);
+      transform: translateY(-1px);
+    }
+
+
+
     .option-rows {
       display: flex;
       flex-direction: column;
@@ -771,13 +841,64 @@
     }
 
     .option-thumb {
-      width: 48px;  /* 稍微放大一點點，GIF 動作會更清楚 */
-      height: 48px;
-      border-radius: 10px;
+      width: 90px;
+      height: 90px;
+      padding: 4px;
+      border-radius: 12px;
       object-fit: contain;
       flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(6, 15, 26, 0.45);
       border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: zoom-in;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .option-thumb:hover {
+      transform: scale(1.06);
+      border-color: rgba(244, 201, 93, 0.55);
+    }
+
+    /* 點擊縮圖放大預覽（燈箱） */
+    .img-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px;
+      background: rgba(6, 15, 26, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      cursor: zoom-out;
+    }
+
+    .img-lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .img-lightbox img {
+      max-width: min(360px, 85vw);
+      max-height: 70vh;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(244, 201, 93, 0.4);
+      padding: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      object-fit: contain;
+    }
+
+    .img-lightbox-caption {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-align: center;
     }
 
 
@@ -912,9 +1033,9 @@
         padding: 9px 10px;
       }
       .option-thumb {
-        width: 36px;
-        height: 36px;
-        border-radius: 8px;
+        width: 58px;
+        height: 58px;
+        border-radius: 10px;
       }
     }
 
@@ -934,9 +1055,77 @@
     footer {
       margin-top: 64px;
       text-align: center;
-      font-size: 1.5rem;
+      font-size: 1.2rem;
       color: rgb(183, 201, 220);
     }
+
+        /* 頁尾意見回饋按鈕 */
+    .feedback-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.25s ease;
+    }
+
+    .feedback-btn:hover {
+      background: var(--glass-bg-hover);
+      border-color: rgba(244, 201, 93, 0.55);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* 右下角回到頂部浮動按鈕 */
+    .back-to-top {
+      position: fixed;
+      right: 24px;
+      bottom: 28px;
+      z-index: 90;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: rgba(15, 29, 46, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--gold);
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #162231;
+      transform: translateY(-3px);
+    }
+
 
     /* 手機版微調 */
     @media (max-width: 600px) {
@@ -950,6 +1139,14 @@
         font-size: 0.8rem;
         padding: 6px 11px;
       }
+
+      .back-to-top {
+        right: 16px;
+        bottom: 20px;
+        width: 42px;
+        height: 42px;
+      }
+
     }
   </style>
 </head>
@@ -988,7 +1185,7 @@
       <!-- 2x2 Google 表單入口按鈕 -->
       <div class="form-grid">
         <!-- 貼上繁體中文表單網址 -->
-        <a class="form-card" href="https://forms.gle/your-zh-form" target="_blank" rel="noopener noreferrer">
+        <a class="form-card" href="https://forms.gle/razpX58gVDLCFPkJA" target="_blank" rel="noopener noreferrer">
           <div class="form-card-top">
             <span class="form-lang-name">中文</span>
             <span class="form-arrow">→</span>
@@ -997,7 +1194,7 @@
         </a>
 
         <!-- 貼上英文表單網址 -->
-        <a class="form-card" href="https://forms.gle/your-en-form" target="_blank" rel="noopener noreferrer">
+        <a class="form-card" href="https://forms.gle/6XgwdPsKUMsi2PXD6" target="_blank" rel="noopener noreferrer">
           <div class="form-card-top">
             <span class="form-lang-name">English</span>
             <span class="form-arrow">→</span>
@@ -1006,7 +1203,7 @@
         </a>
 
         <!-- 貼上日文表單網址 -->
-        <a class="form-card" href="https://forms.gle/your-ja-form" target="_blank" rel="noopener noreferrer">
+        <a class="form-card" href="https://forms.gle/hmdgh3FnAvKtztmB7" target="_blank" rel="noopener noreferrer">
           <div class="form-card-top">
             <span class="form-lang-name">日本語</span>
             <span class="form-arrow">→</span>
@@ -1015,7 +1212,7 @@
         </a>
 
         <!-- 貼上韓文表單網址 -->
-        <a class="form-card" href="https://forms.gle/your-ko-form" target="_blank" rel="noopener noreferrer">
+        <a class="form-card" href="https://forms.gle/kHcEDroKwKxjbgK7A" target="_blank" rel="noopener noreferrer">
           <div class="form-card-top">
             <span class="form-lang-name">한국어</span>
             <span class="form-arrow">→</span>
@@ -1081,8 +1278,15 @@
       </section>
 
       <div class="updated-at" id="updated-at"></div>
-            <!-- 2. 三區收合式統計資料 -->
-            <!-- 2. 四區收合式統計資料 -->
+
+            <!-- 數據收集中預告卡（公開結果後會自動隱藏） -->
+      <section class="teaser-card" id="results-teaser" style="display: none;">
+        <div class="teaser-icon">❄️</div>
+        <h3 class="teaser-title" data-i18n="teaserTitle">調查中！</h3>
+        <p class="teaser-desc" data-i18n="teaserDesc">斯皮奇們正冒著大雪趕來報到中 ❄️ 快往上滑一起參加！</p>
+      </section>
+
+
       <section class="accordion-group">
         <!-- 第一區：玩家調查 (Q1~Q8) -->
         <details class="survey-accordion">
@@ -1148,10 +1352,16 @@
     </main>
 
     <footer>
+      <a class="feedback-btn" href="https://forms.gle/s5mRovYopaPfoxnXA" target="_blank" rel="noopener noreferrer" data-i18n="feedbackBtn">
+        💬 意見回饋
+      </a>
       <p>Made by QQ</p>
-      <p>Send Feedback Button</p>
     </footer>
+
   </div>
+
+  <!-- 回到頂部按鈕 -->
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">↑</button>
 
   <script>
     /* ================= 四國語言字典 ================= */
@@ -1180,11 +1390,23 @@
         votesUnit: '票',
         otherRegionsLabel: '其他地區分布',
         designInProgress: '✨ 此題視覺版型設計中',
-        correctLabel: '✓ 正解'
+        correctLabel: '✓ 正解',
+        feedbackBtn: '💬 意見回饋',
+        teaserTitle: '調查中！',
+        teaserDesc: '斯皮奇們正冒著大雪趕來報到中 ❄️ 快往上滑一起參加！'
       },
-      en: {},
-      ja: {},
-      ko: {}
+      en: { feedbackBtn: '💬 Send Feedback',
+        teaserTitle: 'Survey in Progress!',
+        teaserDesc: 'Speaki are braving the snow to check in ❄️ Scroll up and join us!'
+       },
+      ja: { feedbackBtn: '💬 フィードバックを送る',
+        teaserTitle: '調査中！',
+        teaserDesc: 'スピーキーたちが大雪の中かけつけ中 ❄️ 上へスクロールして一緒に参加しよう！'
+       },
+      ko: { feedbackBtn: '💬 피드백 보내기',
+        teaserTitle: '설문 진행 중!',
+        teaserDesc: '스피키들이 폭설을 뚫고 달려오는 중 ❄️ 위로 스크롤해서 함께 참여해 보세요!'
+       }
     };
 
 
@@ -1281,6 +1503,30 @@
         /* ================= 串接試算表 API 與總覽數字卡 ================= */
     // 請把這裡換成你真正的 Google Apps Script /exec 網址
     const API_URL = 'https://script.google.com/macros/s/AKfycbwLp-Jv_RQ0i0AA8-J8DtbAahY4BdKI_kkrjfsHIrku-PZwE_IdICRcJJ-A993w4Od8GA/exec';
+
+        // ★ 一鍵公開開關：false = 僅顯示累積人數＋預告卡；true = 公開完整統計與解答
+    const IS_RESULTS_OPEN = false;
+
+    function applyResultsVisibility() {
+      const overviewGrid = document.getElementById('overview-section');
+      const avgCard = overviewGrid?.querySelector('.stat-card.accent-ice');
+      const accordionGroup = document.querySelector('.accordion-group');
+      const teaserCard = document.getElementById('results-teaser');
+
+      if (!IS_RESULTS_OPEN) {
+        overviewGrid?.classList.add('single-card');
+        if (avgCard) avgCard.style.display = 'none';
+        if (accordionGroup) accordionGroup.style.display = 'none';
+        if (teaserCard) teaserCard.style.display = 'block';
+      } else {
+        overviewGrid?.classList.remove('single-card');
+        if (avgCard) avgCard.style.display = '';
+        if (accordionGroup) accordionGroup.style.display = '';
+        if (teaserCard) teaserCard.style.display = 'none';
+      }
+    }
+    applyResultsVisibility();
+
 
     let surveyData = null;
     let overviewAnimated = false;
@@ -1624,15 +1870,27 @@
         `;
       }).join('');
 
+      const playLabelMap = {
+        zh: '語音影片',
+        en: 'Voice Video',
+        ja: 'ボイス動画',
+        ko: '보이스 영상'
+      };
+      const playBtnHtml = q.index === 13
+        ? `<a class="question-play-btn" href="https://youtu.be/YmN1AW1mUi4" target="_blank" rel="noopener noreferrer">▶ ${playLabelMap[currentLang] || playLabelMap.zh}</a>`
+        : '';
+
+
       return `
         <article class="question-card">
           <div class="question-header">
-            <div class="question-title">${tTitle(q)}</div>
+            <div class="question-title">${tTitle(q)}${playBtnHtml}</div>
             <div class="question-total">${totalVotes.toLocaleString()} ${votesText}</div>
           </div>
           <div class="option-rows">${rowsHtml}</div>
         </article>
       `;
+
     }
 
 
@@ -1886,6 +2144,7 @@
 
 
     function renderAllSections() {
+      if (!IS_RESULTS_OPEN) return;
       if (!surveyData || !Array.isArray(surveyData.questions)) return;
 
       const sections = [
@@ -1919,6 +2178,46 @@
         }
       });
     });
+
+        // 點擊任何選項縮圖放大預覽（支援靜態圖與 GIF）
+    (function initImageLightbox() {
+      const lightbox = document.createElement('div');
+      lightbox.className = 'img-lightbox';
+      lightbox.innerHTML = '<img src="" alt=""><div class="img-lightbox-caption"></div>';
+      document.body.appendChild(lightbox);
+
+      const lbImg = lightbox.querySelector('img');
+      const lbCaption = lightbox.querySelector('.img-lightbox-caption');
+
+      document.addEventListener('click', (e) => {
+        const thumb = e.target.closest('.option-thumb');
+        if (thumb) {
+          lbImg.src = thumb.src;
+          lbImg.alt = thumb.alt;
+          lbCaption.textContent = thumb.alt || '';
+          lightbox.classList.add('open');
+        }
+      });
+
+      lightbox.addEventListener('click', () => {
+        lightbox.classList.remove('open');
+      });
+    })();
+
+        // 右下角回到頂部按鈕
+    (function initBackToTop() {
+      const btn = document.getElementById('back-to-top');
+      if (!btn) return;
+
+      window.addEventListener('scroll', () => {
+        btn.classList.toggle('show', window.scrollY > 360);
+      }, { passive: true });
+
+      btn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+
 
     loadSurveyData();
 
