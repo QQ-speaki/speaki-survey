@@ -1,0 +1,1927 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speaki MMORPG Fun Survey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+TC:wght@400;600;700&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #0b1624;
+      --bg-mid: #13253a;
+      --bg-bottom: #1b3249;
+      --glass-bg: rgba(255, 255, 255, 0.08);
+      --glass-bg-hover: rgba(255, 255, 255, 0.14);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --gold: #f4c95d;
+      --gold-soft: rgba(244, 201, 93, 0.18);
+      --berry: #e05252;
+      --ice: #89c2d9;
+      --text-main: #f4f7fb;
+      --text-muted: #b7c9dc;
+      --shadow-soft: 0 12px 32px rgba(4, 12, 24, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', 'Noto Sans TC', 'Noto Sans JP', 'Noto Sans KR', sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* 背景飄雪畫布 */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* 柔光氛圍裝飾 */
+    .ambient-glow {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-1 {
+      width: 360px;
+      height: 360px;
+      background: var(--gold);
+      top: -120px;
+      left: -80px;
+    }
+
+    .glow-2 {
+      width: 420px;
+      height: 420px;
+      background: var(--ice);
+      top: 25%;
+      right: -140px;
+    }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 80px;
+    }
+
+    /* ================= 頂部視覺區 ================= */
+    .hero {
+      text-align: center;
+      padding: 20px 0 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 語系切換列（位於 WINTER SPECIAL SURVEY 正上方） */
+    .lang-switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px;
+      margin-bottom: 24px;
+      background: rgba(15, 29, 46, 0.65);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: #162231;
+      box-shadow: 0 4px 12px rgba(244, 201, 93, 0.35);
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 14px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-title span {
+      color: var(--gold);
+    }
+
+    .hero-subtitle {
+      max-width: 620px;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+    }
+
+        /* 非官方與匿名提示標籤 */
+    .hero-notices {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: -18px;
+      margin-bottom: 28px;
+    }
+
+    .notice-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      background: rgba(137, 194, 217, 0.12);
+      border: 1px solid rgba(137, 194, 217, 0.28);
+      color: var(--ice);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    /* 2x2 表單入口網格 */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      width: 100%;
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    .form-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text-main);
+      text-decoration: none;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .form-card:hover {
+      transform: translateY(-4px);
+      background: var(--glass-bg-hover);
+      border-color: rgba(244, 201, 93, 0.55);
+      box-shadow: 0 16px 36px rgba(4, 12, 24, 0.5);
+    }
+
+    .form-card-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .form-lang-name {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .form-arrow {
+      font-size: 1.25rem;
+      color: var(--gold);
+      transition: transform 0.25s ease;
+    }
+
+    .form-card:hover .form-arrow {
+      transform: translateX(4px);
+    }
+
+    .form-card-desc {
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    /* 查看統計結果按鈕 */
+    .cta-results {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--berry) 0%, #c63b3b 100%);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 10px 26px rgba(224, 82, 82, 0.38);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cta-results:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(224, 82, 82, 0.5);
+    }
+
+    /* ================= 分隔過渡區 ================= */
+    .divider-section {
+      margin: 28px 0 44px;
+      text-align: center;
+    }
+
+    .divider-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 14px;
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+
+    .divider-line::before,
+    .divider-line::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(244, 201, 93, 0.45), transparent);
+    }
+
+    .divider-note {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= 統計結果區 #results ================= */
+    .results-section {
+      scroll-margin-top: 28px;
+    }
+
+    .results-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .results-title {
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .results-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+        /* ================= 1. 總覽數字卡 ================= */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      position: relative;
+      padding: 28px 24px;
+      border-radius: 22px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(244, 201, 93, 0.4);
+    }
+
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.7;
+    }
+
+    .stat-label {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .stat-value-wrap {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .stat-value {
+      font-size: clamp(2.4rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--gold);
+      text-shadow: 0 4px 18px rgba(244, 201, 93, 0.25);
+    }
+
+    /* 讓右邊的平均卡片內容上下置中 */
+    .stat-card.accent-ice {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* 放大平均答對題數的數字 */
+    .stat-card.accent-ice .stat-value {
+      font-size: clamp(2.9rem, 6vw, 4.2rem);
+      line-height: 1;
+      color: var(--ice);
+      text-shadow: 0 4px 18px rgba(137, 194, 217, 0.25);
+    }
+
+    /* 拿掉底部說明後，把數字跟標題的間距收緊一點會更置中好看 */
+    .stat-card.accent-ice .stat-value-wrap {
+      margin-bottom: 0;
+    }
+
+    .stat-card.accent-ice::before {
+      background: linear-gradient(90deg, transparent, var(--ice), transparent);
+    }
+
+    .stat-unit {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* 順手把右邊的 / 10 單位也稍微放大一點，跟大數字比較搭 */
+    .stat-card.accent-ice .stat-unit {
+      font-size: 1.15rem;
+    }
+
+
+    /* 各語言填答人數小標籤 */
+    /* 各語言填答人數小標籤（固定 2x2 等寬） */
+    .lang-breakdown {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      max-width: 260px;
+      margin: 0 auto;
+    }
+
+    .lang-chip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .lang-chip strong {
+      color: var(--text-main);
+    }
+
+    .updated-at {
+      text-align: right;
+      font-size: 0.82rem;
+      color: rgba(183, 201, 220, 0.7);
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 600px) {
+      .overview-grid {
+        grid-template-columns: 1fr;
+      }
+      .updated-at {
+        text-align: center;
+      }
+    }
+        /* ================= 2. 三區收合式統計區塊 ================= */
+    .accordion-group {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 48px;
+    }
+
+    .survey-accordion {
+      border-radius: 22px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      transition: border-color 0.25s ease;
+    }
+
+    .survey-accordion:hover,
+    .survey-accordion[open] {
+      border-color: rgba(244, 201, 93, 0.4);
+    }
+
+    .accordion-header {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 26px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.2s ease;
+    }
+
+    /* 隱藏瀏覽器預設的小三角形 */
+    .accordion-header::-webkit-details-marker {
+      display: none;
+    }
+
+    .accordion-header:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .accordion-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .accordion-icon {
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    .accordion-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .accordion-count {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(137, 194, 217, 0.14);
+      border: 1px solid rgba(137, 194, 217, 0.28);
+      color: var(--ice);
+    }
+
+    .accordion-arrow {
+      font-size: 1rem;
+      color: var(--gold);
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .survey-accordion[open] .accordion-arrow {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      padding: 6px 26px 26px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .section-placeholder {
+      padding: 24px 12px;
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+        /* ================= 共用題目卡片、徽章與進度條 ================= */
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      padding-top: 14px;
+    }
+
+    .question-card {
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .question-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .question-title {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+
+    .question-total {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      flex-shrink: 0;
+    }
+
+    .option-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .option-label-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      color: var(--text-main);
+    }
+
+    .rank-badge {
+      font-size: 0.95rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .option-stat {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .option-stat strong {
+      color: var(--text-main);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(6, 15, 26, 0.45);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4f9ec4, #9ad4eb);
+      transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    /* 共用冠軍／最高峰高亮（卡片底色、文字、發光金條一次搞定） */
+    .q1-top3-card.is-top1,
+    .media-option-row.is-top1,
+    .seq-row.is-peak {
+      background: linear-gradient(135deg, rgba(244, 201, 93, 0.16), rgba(255, 255, 255, 0.04));
+      border-color: rgba(244, 201, 93, 0.48);
+    }
+
+    .is-top1 .option-label-wrap,
+    .is-peak .option-label-wrap {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .is-top1 .progress-fill,
+    .is-peak .progress-fill {
+      background: linear-gradient(90deg, #f4c95d, #ff9f43);
+      box-shadow: 0 0 10px rgba(244, 201, 93, 0.45);
+    }
+
+        /* 測驗題正解高亮（薄荷綠，與一般排行金色做出區隔） */
+    .media-option-row.is-correct {
+      background: linear-gradient(135deg, rgba(116, 224, 168, 0.16), rgba(255, 255, 255, 0.04));
+      border-color: rgba(116, 224, 168, 0.5);
+    }
+
+    .is-correct .option-label-wrap {
+      color: #8bf0bc;
+      font-weight: 700;
+    }
+
+    .is-correct .progress-fill {
+      background: linear-gradient(90deg, #34d399, #74e0a8);
+      box-shadow: 0 0 10px rgba(116, 224, 168, 0.45);
+    }
+
+    .correct-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(116, 224, 168, 0.2);
+      border: 1px solid rgba(116, 224, 168, 0.55);
+      color: #8bf0bc;
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+
+    /* ================= 第 1 題：前 3 名卡片 + 其餘精簡標籤 ================= */
+    .q1-top3-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .q1-top3-card {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .q1-other-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .q1-other-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .q1-chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .q1-region-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.83rem;
+      color: var(--text-main);
+    }
+
+    .q1-region-chip .chip-rank {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ice);
+    }
+
+    .q1-region-chip .chip-stat {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= 圖文排行元件（第 10, 11, 12, 13, 18 題） ================= */
+    .media-option-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .option-thumb {
+      width: 48px;  /* 稍微放大一點點，GIF 動作會更清楚 */
+      height: 48px;
+      border-radius: 10px;
+      object-fit: contain;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+
+    .media-option-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+        /* ================= 分段比例條元件（第 2, 3, 7, 8 題） ================= */
+    .stacked-bar-track {
+      display: flex;
+      width: 100%;
+      height: 26px; /* 稍微加高，讓數字有呼吸空間 */
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      gap: 2px;
+      margin-bottom: 14px;
+    }
+
+    .stacked-segment {
+      width: 0%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #0f1d2e; /* 深色字配亮色光條最清晰 */
+      white-space: nowrap;
+      overflow: hidden;
+      font-variant-numeric: tabular-nums;
+      transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+
+    .stacked-segment:first-child {
+      border-radius: 999px 0 0 999px;
+    }
+
+    .stacked-segment:last-child {
+      border-radius: 0 999px 999px 0;
+    }
+
+    .stacked-legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .stacked-legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.88rem;
+    }
+
+    .stacked-legend-item.is-top1 {
+      background: rgba(244, 201, 93, 0.09);
+      border-color: rgba(244, 201, 93, 0.32);
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      color: var(--text-main);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .legend-stat {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .legend-stat strong {
+      color: var(--text-main);
+    }
+
+        /* ================= 時序／等級分布圖（第 4, 5, 6 題） ================= */
+    .seq-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px; /* 收緊上下間距，更容易看出分布形狀 */
+    }
+
+    .seq-row {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+
+
+    @media (max-width: 600px) {
+      .question-card {
+        padding: 15px 14px;
+      }
+      .question-header {
+        flex-direction: column;
+        gap: 6px;
+      }
+      .option-meta {
+        font-size: 0.85rem;
+      }
+      .media-option-row {
+        gap: 10px;
+        padding: 9px 10px;
+      }
+      .option-thumb {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+      }
+    }
+
+
+    @media (max-width: 600px) {
+      .accordion-header {
+        padding: 18px 20px;
+      }
+      .accordion-title {
+        font-size: 1.1rem;
+      }
+      .accordion-body {
+        padding: 6px 18px 20px;
+      }
+    }
+
+    footer {
+      margin-top: 64px;
+      text-align: center;
+      font-size: 1.5rem;
+      color: rgb(183, 201, 220);
+    }
+
+    /* 手機版微調 */
+    @media (max-width: 600px) {
+      .page-wrapper {
+        padding: 24px 16px 64px;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .lang-btn {
+        font-size: 0.8rem;
+        padding: 6px 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 飄雪背景 -->
+  <canvas id="snow-canvas"></canvas>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <div class="page-wrapper">
+    <!-- ==================== 頂部視覺區 ==================== -->
+    <header class="hero">
+      <!-- 四國語言切換列 -->
+      <nav class="lang-switcher" aria-label="Language Switcher">
+        <button class="lang-btn active" data-lang="zh">中文</button>
+        <button class="lang-btn" data-lang="en">English</button>
+        <button class="lang-btn" data-lang="ja">日本語</button>
+        <button class="lang-btn" data-lang="ko">한국어</button>
+      </nav>
+
+      <h1 class="hero-title" data-i18n="heroTitle">
+        斯皮奇 MMORPG <span>趣味調查</span>
+      </h1>
+            <p class="hero-subtitle" data-i18n="heroSubtitle">
+        歡迎各位斯皮奇來到冬日廣場！<br>選擇語言填寫趣味問卷，往下滑就能看看大家的統計與排行喔。
+      </p>
+
+            <!-- 非官方與全匿名提示 -->
+      <div class="hero-notices">
+        <span class="notice-pill" data-i18n="fanBadge">⛄ 粉絲自製・非官方問卷</span>
+        <span class="notice-pill" data-i18n="anonBadge">🔒 全匿名問卷</span>
+      </div>
+
+
+
+      <!-- 2x2 Google 表單入口按鈕 -->
+      <div class="form-grid">
+        <!-- 貼上繁體中文表單網址 -->
+        <a class="form-card" href="https://forms.gle/your-zh-form" target="_blank" rel="noopener noreferrer">
+          <div class="form-card-top">
+            <span class="form-lang-name">中文</span>
+            <span class="form-arrow">→</span>
+          </div>
+          <span class="form-card-desc">前往填寫中文版問卷</span>
+        </a>
+
+        <!-- 貼上英文表單網址 -->
+        <a class="form-card" href="https://forms.gle/your-en-form" target="_blank" rel="noopener noreferrer">
+          <div class="form-card-top">
+            <span class="form-lang-name">English</span>
+            <span class="form-arrow">→</span>
+          </div>
+          <span class="form-card-desc">Take the survey in English</span>
+        </a>
+
+        <!-- 貼上日文表單網址 -->
+        <a class="form-card" href="https://forms.gle/your-ja-form" target="_blank" rel="noopener noreferrer">
+          <div class="form-card-top">
+            <span class="form-lang-name">日本語</span>
+            <span class="form-arrow">→</span>
+          </div>
+          <span class="form-card-desc">日本語版アンケートに回答する</span>
+        </a>
+
+        <!-- 貼上韓文表單網址 -->
+        <a class="form-card" href="https://forms.gle/your-ko-form" target="_blank" rel="noopener noreferrer">
+          <div class="form-card-top">
+            <span class="form-lang-name">한국어</span>
+            <span class="form-arrow">→</span>
+          </div>
+          <span class="form-card-desc">한국어 설문조사 참여하기</span>
+        </a>
+      </div>
+
+      <!-- 平滑捲動至結果區 -->
+      <a href="#results" class="cta-results">
+        <span data-i18n="viewResultsBtn">查看統計結果</span>
+        <span>↓</span>
+      </a>
+    </header>
+
+    <!-- ==================== 分隔過渡區 ==================== -->
+    <section class="divider-section">
+      <div class="divider-line">✨ ❄️ ✨</div>
+      <p class="divider-note" data-i18n="dividerNote">
+        下方數據整合自中文、英文、日語與韓語 四國語言表單，並持續更新中。
+      </p>
+    </section>
+
+    <!-- ==================== 統計結果與排行榜區 ==================== -->
+    <main id="results" class="results-section">
+      <div class="results-header">
+        <h2 class="results-title" data-i18n="resultsTitle">問卷統計結果</h2>
+        <p class="results-subtitle" data-i18n="resultsSubtitle">
+          一起來看看斯皮奇們都選了些什麼吧！
+        </p>
+      </div>
+
+      <!-- 接下來會由上往下逐一添加：
+           1. 總覽數字卡（總填答人數、小測驗平均分數）
+           2. 重點排行區（帶縮圖＋金銀銅徽章＋進度條）
+           3. 各類統計圖表區（橫向長條圖／直向長條圖／甜甜圈圖） -->
+              <!-- 1. 總覽數字卡 -->
+      <section class="overview-grid" id="overview-section">
+        <!-- 卡片一：總填答人數 -->
+        <div class="stat-card">
+          <div class="stat-label" data-i18n="statTotalLabel">總填答人數</div>
+          <div class="stat-value-wrap">
+            <span class="stat-value" id="stat-total">--</span>
+            <span class="stat-unit" data-i18n="statPeopleUnit">位斯皮奇</span>
+          </div>
+          <div class="lang-breakdown" id="lang-breakdown">
+            <span class="lang-chip">中文<strong>--</strong></span>
+            <span class="lang-chip">English<strong>--</strong></span>
+            <span class="lang-chip">日本語<strong>--</strong></span>
+            <span class="lang-chip">한국어<strong>--</strong></span>
+          </div>
+        </div>
+
+        <!-- 卡片二：平均答對題數 -->
+        <div class="stat-card accent-ice">
+          <div class="stat-label" data-i18n="statAvgLabel">平均答對題數</div>
+          <div class="stat-value-wrap">
+            <span class="stat-value" id="stat-avg">--</span>
+            <span class="stat-unit">/ 10</span>
+          </div>
+        </div>
+
+      </section>
+
+      <div class="updated-at" id="updated-at"></div>
+            <!-- 2. 三區收合式統計資料 -->
+            <!-- 2. 四區收合式統計資料 -->
+      <section class="accordion-group">
+        <!-- 第一區：玩家調查 (Q1~Q8) -->
+        <details class="survey-accordion">
+          <summary class="accordion-header">
+            <div class="accordion-title-wrap">
+              <span class="accordion-icon">🧭</span>
+              <span class="accordion-title" data-i18n="secPlayerTitle">玩家調查</span>
+              <span class="accordion-count" data-i18n="secPlayerCount">8 題</span>
+            </div>
+            <span class="accordion-arrow">▼</span>
+          </summary>
+          <div class="accordion-body" id="section-player">
+            <div class="section-placeholder">圖表載入區（第 1～8 題）</div>
+          </div>
+        </details>
+
+        <!-- 第二區：斯皮奇魅力調查 (Q9~Q13) -->
+        <details class="survey-accordion">
+          <summary class="accordion-header">
+            <div class="accordion-title-wrap">
+              <span class="accordion-icon">✨</span>
+              <span class="accordion-title" data-i18n="secCharmTitle">斯皮奇魅力調查</span>
+              <span class="accordion-count" data-i18n="secCharmCount">5 題</span>
+            </div>
+            <span class="accordion-arrow">▼</span>
+          </summary>
+          <div class="accordion-body" id="section-charm">
+            <div class="section-placeholder">圖表載入區（第 9～13 題）</div>
+          </div>
+        </details>
+
+        <!-- 第三區：遊戲與更新 (Q14~Q17) -->
+        <details class="survey-accordion">
+          <summary class="accordion-header">
+            <div class="accordion-title-wrap">
+              <span class="accordion-icon">🎮</span>
+              <span class="accordion-title" data-i18n="secGameTitle">遊戲與更新</span>
+              <span class="accordion-count" data-i18n="secGameCount">4 題</span>
+            </div>
+            <span class="accordion-arrow">▼</span>
+          </summary>
+          <div class="accordion-body" id="section-game">
+            <div class="section-placeholder">圖表載入區（第 14～17 題）</div>
+          </div>
+        </details>
+
+        <!-- 第四區：測驗解答 (Q18~Q27) -->
+        <details class="survey-accordion">
+          <summary class="accordion-header">
+            <div class="accordion-title-wrap">
+              <span class="accordion-icon">🎓</span>
+              <span class="accordion-title" data-i18n="secQuizTitle">測驗解答</span>
+              <span class="accordion-count" data-i18n="secQuizCount">10 題</span>
+            </div>
+            <span class="accordion-arrow">▼</span>
+          </summary>
+          <div class="accordion-body" id="section-quiz">
+            <div class="section-placeholder">圖表與解答載入區（第 18～27 題）</div>
+          </div>
+        </details>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>Made by QQ</p>
+      <p>Send Feedback Button</p>
+    </footer>
+  </div>
+
+  <script>
+    /* ================= 四國語言字典 ================= */
+        const i18n = {
+      zh: {
+        heroTitle: '斯皮奇 MMORPG <span>趣味調查</span>',
+        heroSubtitle: '歡迎各位斯皮奇來到冬日廣場！<br>選擇語言填寫趣味問卷，往下滑就能看看大家的統計與排行喔。',
+        fanBadge: '⛄ 粉絲自製・非官方問卷',
+        anonBadge: '🔒 全匿名問卷',
+        viewResultsBtn: '查看統計結果',
+        dividerNote: '下方數據整合自中文、英文、日語與韓語 四國語言表單，並持續更新中。',
+        resultsTitle: '趣味調查統計結果',
+        resultsSubtitle: '一起來看看斯皮奇們都選了些什麼吧！',
+        statTotalLabel: '總填答人數',
+        statPeopleUnit: '位斯皮奇',
+        statAvgLabel: '平均答對題數',
+        updatedPrefix: '資料最後更新：',
+        secPlayerTitle: '玩家調查',
+        secPlayerCount: '8 題',
+        secCharmTitle: '斯皮奇魅力調查',
+        secCharmCount: '5 題',
+        secGameTitle: '遊戲與更新',
+        secGameCount: '4 題',
+        secQuizTitle: '測驗解答',
+        secQuizCount: '10 題',
+        votesUnit: '票',
+        otherRegionsLabel: '其他地區分布',
+        designInProgress: '✨ 此題視覺版型設計中',
+        correctLabel: '✓ 正解'
+      },
+      en: {},
+      ja: {},
+      ko: {}
+    };
+
+
+
+    function setLanguage(lang) {
+      const dict = i18n[lang] || i18n.zh;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : lang;
+    }
+
+    // 綁定語言切換按鈕
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+    });
+
+    // 自動偵測網址語言參數（支援 ?lang=ja 或 #results?lang=ja）
+    (function initLanguageFromURL() {
+      const searchParams = new URLSearchParams(window.location.search);
+      let lang = searchParams.get('lang');
+
+      if (!lang && window.location.hash.includes('?')) {
+        const hashQuery = window.location.hash.split('?')[1];
+        lang = new URLSearchParams(hashQuery).get('lang');
+      }
+
+      if (lang && i18n[lang]) {
+        setLanguage(lang);
+      }
+
+      // 若網址帶有 #results，載入後平滑捲動至結果區
+      if (window.location.hash.startsWith('#results')) {
+        const target = document.getElementById('results');
+        if (target) {
+          setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 150);
+        }
+      }
+    })();
+
+    /* ================= 輕量級冬夜飄雪動畫 ================= */
+    (function initSnow() {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let width, height, flakes;
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const count = Math.min(75, Math.floor(width / 16));
+        flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.4 + 0.8,
+          speedY: Math.random() * 0.7 + 0.35,
+          drift: Math.random() * 0.6 - 0.3,
+          opacity: Math.random() * 0.55 + 0.25
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (const f of flakes) {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+          ctx.fill();
+
+          f.y += f.speedY;
+          f.x += f.drift + Math.sin(f.y * 0.01) * 0.25;
+
+          if (f.y > height) {
+            f.y = -5;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width) f.x = 0;
+          if (f.x < 0) f.x = width;
+        }
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+    })();
+        /* ================= 串接試算表 API 與總覽數字卡 ================= */
+    // 請把這裡換成你真正的 Google Apps Script /exec 網址
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwLp-Jv_RQ0i0AA8-J8DtbAahY4BdKI_kkrjfsHIrku-PZwE_IdICRcJJ-A993w4Od8GA/exec';
+
+    let surveyData = null;
+    let overviewAnimated = false;
+    let currentLang = 'zh';
+
+    // 讓切換語言時也能即時更新「最後更新時間」的前綴字
+    const originalSetLanguage = setLanguage;
+    setLanguage = function(lang) {
+      currentLang = i18n[lang] ? lang : 'zh';
+      originalSetLanguage(currentLang);
+      renderUpdatedTime();
+      renderAllSections();
+    };
+
+
+    // 數字平滑跳動動畫
+    function animateNumber(el, target, decimals = 0, duration = 1100) {
+      const startTime = performance.now();
+      function update(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+        const current = target * eased;
+        el.textContent = decimals > 0 ? current.toFixed(decimals) : Math.round(current).toLocaleString();
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          el.textContent = decimals > 0 ? target.toFixed(decimals) : target.toLocaleString();
+        }
+      }
+      requestAnimationFrame(update);
+    }
+
+    // 從 scoreDistribution 計算平均分數
+    function calcAverageScore(scoreDist) {
+      if (!scoreDist) return 0;
+      let totalScore = 0;
+      let totalPeople = 0;
+      for (const [score, count] of Object.entries(scoreDist)) {
+        totalScore += Number(score) * Number(count);
+        totalPeople += Number(count);
+      }
+      return totalPeople > 0 ? totalScore / totalPeople : 0;
+    }
+
+    // 渲染最後更新時間
+    function renderUpdatedTime() {
+      const el = document.getElementById('updated-at');
+      if (!el || !surveyData || !surveyData.updatedAt) return;
+      const date = new Date(surveyData.updatedAt);
+      const formatted = date.toLocaleString(undefined, {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      const prefix = (i18n[currentLang] && i18n[currentLang].updatedPrefix) || '資料最後更新：';
+      el.textContent = `${prefix}${formatted}`;
+    }
+
+    // 渲染總覽數字卡
+    function renderOverview() {
+      if (!surveyData) return;
+
+      const total = Number(surveyData.totalResponses) || 0;
+      const avg = calcAverageScore(surveyData.scoreDistribution);
+
+      // 更新四國語言小標籤
+      const byLang = surveyData.byLanguage || {};
+      const breakdownEl = document.getElementById('lang-breakdown');
+      if (breakdownEl) {
+        breakdownEl.innerHTML = `
+          <span class="lang-chip">中文<strong>${byLang.ZH ?? 0}</strong></span>
+          <span class="lang-chip">English<strong>${byLang.EN ?? 0}</strong></span>
+          <span class="lang-chip">日本語<strong>${byLang.JA ?? 0}</strong></span>
+          <span class="lang-chip">한국어<strong>${byLang.KO ?? 0}</strong></span>
+        `;
+      }
+
+      renderUpdatedTime();
+
+      // 捲動到總覽區時才觸發數字跳動
+      const overviewEl = document.getElementById('overview-section');
+      const totalEl = document.getElementById('stat-total');
+      const avgEl = document.getElementById('stat-avg');
+
+      const triggerAnimation = () => {
+        if (overviewAnimated) return;
+        overviewAnimated = true;
+        animateNumber(totalEl, total, 0);
+        animateNumber(avgEl, avg, 1);
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          triggerAnimation();
+          observer.disconnect();
+        }
+      }, { threshold: 0.25 });
+
+      observer.observe(overviewEl);
+    }
+
+    // 載入 JSON 資料
+    // 載入 JSON 資料
+    async function loadSurveyData() {
+      try {
+        const res = await fetch(API_URL);
+        if (!res.ok) throw new Error('HTTP error ' + res.status);
+        surveyData = await res.json();
+        syncTranslationsFromAPI(); // ★ 先把試算表的四國翻譯同步進來
+        renderOverview();
+      } catch (err) {
+        console.error('無法載入問卷資料：', err);
+      }
+    }
+
+       // 小幫手：把多餘空白統一成單一空白，避免表單與對照表因為差一個空白而對不上
+    function normKey(str) {
+      return String(str || '').replace(/\s+/g, ' ').trim();
+    }
+
+    // 將 API 回傳的翻譯整理好（同時統一空白）並合併進 i18n
+    const normalizedTitles = { en: {}, ja: {}, ko: {} };
+    const normalizedOptions = { en: {}, ja: {}, ko: {} };
+
+    function syncTranslationsFromAPI() {
+      const apiUI = surveyData?.translations?.ui;
+      if (apiUI) {
+        ['zh', 'en', 'ja', 'ko'].forEach((lang) => {
+          if (apiUI[lang]) {
+            i18n[lang] = { ...(i18n[lang] || {}), ...apiUI[lang] };
+          }
+        });
+      }
+
+      // 整理題目標題與選項翻譯，把鍵名都做過空白統一
+      ['en', 'ja', 'ko'].forEach((lang) => {
+        normalizedTitles[lang] = {};
+        const rawTitles = surveyData?.translations?.titles?.[lang] || {};
+        for (const [zhTitle, trans] of Object.entries(rawTitles)) {
+          normalizedTitles[lang][normKey(zhTitle)] = trans;
+        }
+
+        normalizedOptions[lang] = {};
+        const rawOpts = surveyData?.translations?.options?.[lang] || {};
+        for (const [zhTitle, optMap] of Object.entries(rawOpts)) {
+          const cleanTitle = normKey(zhTitle);
+          normalizedOptions[lang][cleanTitle] = {};
+          for (const [zhOpt, trans] of Object.entries(optMap)) {
+            normalizedOptions[lang][cleanTitle][normKey(zhOpt)] = trans;
+          }
+        }
+      });
+
+      const activeBtn = document.querySelector('.lang-btn.active');
+      if (activeBtn) currentLang = activeBtn.dataset.lang;
+      setLanguage(currentLang);
+    }
+
+    // 取得翻譯後的題目標題
+    function tTitle(q) {
+      if (currentLang === 'zh') return q.title;
+      return normalizedTitles[currentLang]?.[normKey(q.title)] || q.title;
+    }
+
+    // 取得翻譯後的選項文字
+    function tOption(q, label) {
+      if (currentLang === 'zh') return label;
+      return normalizedOptions[currentLang]?.[normKey(q.title)]?.[normKey(label)] || label;
+    }
+
+
+        /* ================= 圖片對照表（第 10, 11, 12, 13, 18 題） ================= */
+    const OPTION_IMAGES = {
+      9: {
+        '斯皮奇': './images/q10/speaki.png',
+        '純南瓜斯皮奇': './images/q10/pumpkin.png',
+        '魔女斯皮奇': './images/q10/witch.png',
+        '女僕斯皮奇': './images/q10/maid.png',
+        '羊斯皮奇 (Lv 100專屬造型)': './images/q10/sheep.png',
+        '冬季斯皮奇 (經典紅)': './images/q10/winter-red.png',
+        '冬季斯皮奇 (奶油羽絨)': './images/q10/winter-cream.png',
+        '聖誕老人斯皮奇': './images/q10/santa.png'
+      },
+      10: {
+        '預設': './images/q11/default.png',
+        '微笑': './images/q11/smile.png',
+        '興奮': './images/q11/excited.png',
+        '大笑': './images/q11/laugh.png',
+        '開心': './images/q11/happy.png',
+        '得意': './images/q11/smug.png',
+        '自信': './images/q11/confident.png',
+        '無辜': './images/q11/innocent.png',
+        '悲傷': './images/q11/sad.png'
+      },
+      11: {
+        '跪地': './images/q12/kneel.png',
+        '女僕擦地': './images/q12/mop.png',
+        '倒地': './images/q12/fall.png',
+        '滾雪球': './images/q12/roll-snow.png',
+        '收集雪球': './images/q12/collect-snow.gif',
+        '丟雪球': './images/q12/throw-snow.gif'
+      },
+      12: {
+        '舞蹈1': './images/q13/dance1.gif',
+        '舞蹈2': './images/q13/dance2.gif',
+        '舞蹈3': './images/q13/dance3.gif',
+        '舞蹈4': './images/q13/dance4.gif'
+      },
+      15: {
+        '躲避假南瓜': './images/q18/fake-pumpkin.png',
+        '努魯玲戰士': './images/q18/nuruling.png',
+        '南瓜賽車競速賽': './images/q18/race-speed.png',
+        '南瓜賽車道具賽': './images/q18/race-item.png',
+        '斯皮科夫': './images/q18/speakoff.png',
+        '礦山': './images/q18/mine.png',
+        '午餐時間': './images/q18/lunch.png',
+        'Speaking (漢堡打工)': './images/q18/burger.png',
+        '雪原開拓': './images/q18/snowfield.png',
+        'new game#12': './images/q18/newgame12.png'
+      }
+    };
+
+    const RANK_MEDALS = ['🥇', '🥈', '🥉'];
+
+    function animateBarsInContainer(container) {
+      if (!container) return;
+      const bars = container.querySelectorAll('.progress-fill[data-width], .stacked-segment[data-width]');
+      requestAnimationFrame(() => {
+        bars.forEach((bar) => {
+          bar.style.width = bar.dataset.width;
+        });
+      });
+    }
+
+
+    // 第 1 題：前 3 名卡片 + 第 4 名以後精簡標籤
+    function renderQ1Country(q) {
+      const dict = { ...i18n.zh, ...(i18n[currentLang] || {}) };
+      const votesText = dict.votesUnit || '票';
+      const otherLabel = dict.otherRegionsLabel || '其他地區分布';
+      const entries = Object.entries(q.counts || {})
+        .map(([label, count]) => [label, Number(count) || 0])
+        .sort((a, b) => b[1] - a[1]);
+
+      const totalVotes = entries.reduce((sum, [, cnt]) => sum + cnt, 0);
+      const maxCount = entries.length > 0 ? entries[0][1] : 0; // entries 已由高到低排好，第 0 筆就是最高票
+      const top3 = entries.slice(0, 3);
+      const others = entries.slice(3);
+
+      const top3Html = top3.map(([label, count], idx) => {
+        const pct = totalVotes > 0 ? ((count / totalVotes) * 100).toFixed(1) : '0.0';
+        const barWidth = maxCount > 0 ? ((count / maxCount) * 100).toFixed(1) : '0';
+        const displayLabel = tOption(q, label);
+        return `
+          <div class="q1-top3-card rank-${idx + 1} ${idx === 0 ? 'is-top1' : ''}">
+            <div class="option-meta">
+              <div class="option-label-wrap">
+                <span class="rank-badge">${RANK_MEDALS[idx]}</span>
+                <strong>${displayLabel}</strong>
+              </div>
+              <span class="option-stat"><strong>${count.toLocaleString()}</strong> ${votesText} (${pct}%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" data-width="${barWidth}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+
+      const othersHtml = others.length > 0 ? `
+        <div class="q1-other-label">${otherLabel}</div>
+        <div class="q1-chips-wrap">
+          ${others.map(([label, count], idx) => {
+            const pct = totalVotes > 0 ? ((count / totalVotes) * 100).toFixed(1) : '0.0';
+            const displayLabel = tOption(q, label);
+            return `
+              <div class="q1-region-chip">
+                <span class="chip-rank">#${idx + 4}</span>
+                <span>${displayLabel}</span>
+                <span class="chip-stat">${count}${votesText} · ${pct}%</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      ` : '';
+
+      return `
+        <article class="question-card">
+          <div class="question-header">
+            <div class="question-title">${tTitle(q)}</div>
+            <div class="question-total">${totalVotes.toLocaleString()} ${votesText}</div>
+          </div>
+          <div class="q1-top3-list">${top3Html}</div>
+          ${othersHtml}
+        </article>
+      `;
+    }
+
+    // 第 9, 10, 11, 12, 15 題：圖文排行條
+    // 第 9, 10, 11, 12, 15 題：圖文排行條（長條寬度以最高票為基準拉滿）
+    function renderMediaRankedQuestion(q) {
+      const dict = { ...i18n.zh, ...(i18n[currentLang] || {}) };
+      const votesText = dict.votesUnit || '票';
+      const imageMap = OPTION_IMAGES[q.index] || {};
+      const entries = Object.entries(q.counts || {})
+        .map(([label, count]) => [label, Number(count) || 0])
+        .sort((a, b) => b[1] - a[1]);
+
+      const totalVotes = entries.reduce((sum, [, cnt]) => sum + cnt, 0);
+      const maxCount = entries.length > 0 ? entries[0][1] : 0; // 已由高到低排好，第 0 筆就是最高票
+
+      const rowsHtml = entries.map(([label, count], idx) => {
+        const pct = totalVotes > 0 ? ((count / totalVotes) * 100).toFixed(1) : '0.0';
+        const barWidth = maxCount > 0 ? ((count / maxCount) * 100).toFixed(1) : '0';
+        const medal = idx < 3 ? `<span class="rank-badge">${RANK_MEDALS[idx]}</span>` : '';
+        const imgSrc = imageMap[label] || ''; // 用原中文鍵名找圖片
+        const displayLabel = tOption(q, label); // 顯示時才轉成對應語言
+        const thumbHtml = imgSrc
+          ? `<img class="option-thumb" src="${imgSrc}" alt="${displayLabel}" loading="lazy" onerror="this.style.display='none'">`
+          : '';
+
+        return `
+          <div class="media-option-row ${idx === 0 ? 'is-top1' : ''}">
+            ${thumbHtml}
+            <div class="media-option-content">
+              <div class="option-meta">
+                <div class="option-label-wrap">
+                  ${medal}
+                  <span>${displayLabel}</span>
+                </div>
+                <span class="option-stat"><strong>${count.toLocaleString()}</strong> ${votesText} (${pct}%)</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="${barWidth}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <article class="question-card">
+          <div class="question-header">
+            <div class="question-title">${tTitle(q)}</div>
+            <div class="question-total">${totalVotes.toLocaleString()} ${votesText}</div>
+          </div>
+          <div class="option-rows">${rowsHtml}</div>
+        </article>
+      `;
+    }
+
+
+    // 分段比例條專用配色（依占比由高到低分配）
+    const STACKED_COLORS = ['#f4c95d', '#89c2d9', '#e07a7a', '#74e0a8', '#b79ced', '#94a3b8'];
+
+    // 第 2, 3, 7, 8 題：100% 分段比例條 + 下方圖例卡片
+    function renderStackedBarQuestion(q) {
+      const dict = { ...i18n.zh, ...(i18n[currentLang] || {}) };
+      const votesText = dict.votesUnit || '票';
+      const entries = Object.entries(q.counts || {})
+        .map(([label, count]) => [label, Number(count) || 0])
+        .sort((a, b) => b[1] - a[1]);
+
+      const totalVotes = entries.reduce((sum, [, cnt]) => sum + cnt, 0);
+
+      const segmentsHtml = entries.map(([label, count], idx) => {
+        const pctNum = totalVotes > 0 ? (count / totalVotes) * 100 : 0;
+        const pct = pctNum.toFixed(1);
+        const color = STACKED_COLORS[idx % STACKED_COLORS.length];
+        const displayLabel = tOption(q, label);
+        // 寬度 >= 10% 才把數字放進光條，避免太窄擠壓變形
+        const innerText = pctNum >= 10 ? `${Math.round(pctNum)}%` : '';
+        return `<div class="stacked-segment" style="background: ${color};" data-width="${pct}%" title="${displayLabel}: ${pct}%">${innerText}</div>`;
+      }).join('');
+
+
+      const legendHtml = entries.map(([label, count], idx) => {
+        const pct = totalVotes > 0 ? ((count / totalVotes) * 100).toFixed(1) : '0.0';
+        const color = STACKED_COLORS[idx % STACKED_COLORS.length];
+        const displayLabel = tOption(q, label);
+        return `
+          <div class="stacked-legend-item ${idx === 0 ? 'is-top1' : ''}">
+            <div class="legend-left">
+              <span class="legend-dot" style="background: ${color};"></span>
+              <span>${displayLabel}</span>
+            </div>
+            <span class="legend-stat"><strong>${pct}%</strong> (${count.toLocaleString()}${votesText})</span>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <article class="question-card">
+          <div class="question-header">
+            <div class="question-title">${tTitle(q)}</div>
+            <div class="question-total">${totalVotes.toLocaleString()} ${votesText}</div>
+          </div>
+          <div class="stacked-bar-track">${segmentsHtml}</div>
+          <div class="stacked-legend">${legendHtml}</div>
+        </article>
+      `;
+    }
+
+        /* ================= 固定自然順序表（第 4, 5, 6 題） ================= */
+    const ORDERED_OPTIONS = {
+      4: [
+        '8月 (創世元老斯皮奇)',
+        '9月 (早期拓荒斯皮奇)',
+        '10月 (南瓜季旅人斯皮奇)',
+        '11月 (穩健成長的冒險斯皮奇)',
+        '12月 (聖誕雪地萌新斯皮奇)',
+        '忘了 (迷失在時空裂縫的斯皮奇)'
+      ],
+      5: [
+        '佛系玩家 (想到或更新才開)',
+        '休閒玩家 (一週上線幾天)',
+        '每日打卡 (每天上線解任務)',
+        '重度農夫 (每天長時間遊玩)',
+        '掛機玩家 (平常掛機、偶爾互動)'
+      ],
+      6: [
+        'Lv 1~10', 'Lv 11~20', 'Lv 21~30', 'Lv 31~40', 'Lv 41~50',
+        'Lv 51~60', 'Lv 61~70', 'Lv 71~80', 'Lv 81~90', 'Lv 91~99', 'Lv 100 !'
+      ]
+    };
+
+    // 第 4, 5, 6 題：固定順序的時序／等級分布圖
+        // 第 4, 5, 6 題：固定順序的時序／等級分布圖（長條寬度以最高票為基準拉滿）
+    function renderSequenceQuestion(q) {
+      const dict = { ...i18n.zh, ...(i18n[currentLang] || {}) };
+      const votesText = dict.votesUnit || '票';
+      const rawCounts = q.counts || {};
+
+      // 用 normKey 建立查詢表，避免空白差異
+      const countLookup = {};
+      for (const [k, v] of Object.entries(rawCounts)) {
+        countLookup[normKey(k)] = Number(v) || 0;
+      }
+
+      // 依固定順序取出票數；若資料裡有額外未列出的選項（如「其他」），順手補在最後
+      const fixedOrder = ORDERED_OPTIONS[q.index] || Object.keys(rawCounts);
+      const usedKeys = new Set();
+      const entries = fixedOrder.map((label) => {
+        const nk = normKey(label);
+        usedKeys.add(nk);
+        return [label, countLookup[nk] || 0];
+      });
+
+      for (const [k, v] of Object.entries(rawCounts)) {
+        if (!usedKeys.has(normKey(k))) {
+          entries.push([k, Number(v) || 0]);
+        }
+      }
+
+      const totalVotes = entries.reduce((sum, [, cnt]) => sum + cnt, 0);
+      const maxCount = Math.max(...entries.map(([, cnt]) => cnt), 0);
+
+      const rowsHtml = entries.map(([label, count]) => {
+        const pct = totalVotes > 0 ? ((count / totalVotes) * 100).toFixed(1) : '0.0';
+        const barWidth = maxCount > 0 ? ((count / maxCount) * 100).toFixed(1) : '0';
+        const isPeak = maxCount > 0 && count === maxCount;
+        const displayLabel = tOption(q, label);
+
+        return `
+          <div class="seq-row ${isPeak ? 'is-peak' : ''}">
+            <div class="option-meta">
+              <div class="option-label-wrap">
+                ${isPeak ? '<span class="rank-badge">👑</span>' : ''}
+                <span>${displayLabel}</span>
+              </div>
+              <span class="option-stat"><strong>${count.toLocaleString()}</strong> ${votesText} (${pct}%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" data-width="${barWidth}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <article class="question-card">
+          <div class="question-header">
+            <div class="question-title">${tTitle(q)}</div>
+            <div class="question-total">${totalVotes.toLocaleString()} ${votesText}</div>
+          </div>
+          <div class="seq-list">${rowsHtml}</div>
+        </article>
+      `;
+    }
+
+        /* ================= 測驗題正解對照表（第 18～27 題，請填繁中選項文字） ================= */
+    /* ================= 測驗題正解對照表（單選填字串，多選用陣列包起來） ================= */
+    const QUIZ_ANSWERS = {
+      18: '世界樹教團',
+      19: ['寧琉', '???'], // 多選題像這樣用中括號包起來就好
+      20: '南瓜',
+      21: '寧琉',
+      22: ['輕輕撫摸斯皮奇頭頂','跪在田裡跟南瓜做朋友'],
+      23: '陽風森林',
+      24: '森林妖精',
+      25: '黎明根鬚洞窟',
+      26: '최강딜러시온',
+      27: 'GMDT'
+    };
+
+    // 第 18～27 題：測驗解答（支援單選與多選正解高亮）
+    function renderQuizQuestion(q) {
+      const dict = { ...i18n.zh, ...(i18n[currentLang] || {}) };
+      const votesText = dict.votesUnit || '票';
+      const correctText = dict.correctLabel || '✓ 正解';
+
+      // 不論是單選字串或多選陣列，統一整理成 Set 方便比對
+      const rawAns = QUIZ_ANSWERS[q.index];
+      const answerSet = new Set(
+        (Array.isArray(rawAns) ? rawAns : rawAns ? [rawAns] : []).map(normKey)
+      );
+
+      const entries = Object.entries(q.counts || {})
+        .map(([label, count]) => [label, Number(count) || 0])
+        .sort((a, b) => b[1] - a[1]);
+
+      const totalVotes = entries.reduce((sum, [, cnt]) => sum + cnt, 0);
+      const maxCount = entries.length > 0 ? entries[0][1] : 0;
+
+      const rowsHtml = entries.map(([label, count]) => {
+        const pct = totalVotes > 0 ? ((count / totalVotes) * 100).toFixed(1) : '0.0';
+        const barWidth = maxCount > 0 ? ((count / maxCount) * 100).toFixed(1) : '0';
+        const isCorrect = answerSet.has(normKey(label));
+        const displayLabel = tOption(q, label);
+
+        return `
+          <div class="media-option-row ${isCorrect ? 'is-correct' : ''}">
+            <div class="media-option-content">
+              <div class="option-meta">
+                <div class="option-label-wrap">
+                  <span>${displayLabel}</span>
+                  ${isCorrect ? `<span class="correct-badge">${correctText}</span>` : ''}
+                </div>
+                <span class="option-stat"><strong>${count.toLocaleString()}</strong> ${votesText} (${pct}%)</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" data-width="${barWidth}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <article class="question-card">
+          <div class="question-header">
+            <div class="question-title">${tTitle(q)}</div>
+            <div class="question-total">${totalVotes.toLocaleString()} ${votesText}</div>
+          </div>
+          <div class="option-rows">${rowsHtml}</div>
+        </article>
+      `;
+    }
+
+
+
+    function renderSingleQuestion(q) {
+      const dict = { ...i18n.zh, ...(i18n[currentLang] || {}) };
+      const wipText = dict.designInProgress || '✨ 此題視覺版型設計中';
+      if (q.index >= 18 && q.index <= 27) {
+        return renderQuizQuestion(q);
+      }
+      switch (q.index) {
+        case 1:
+          return renderQ1Country(q);
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+          return renderSequenceQuestion(q);
+        case 7:
+        case 8:
+          return renderStackedBarQuestion(q);
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+        case 14:
+        case 15:
+        case 16:
+        case 17:
+          return renderMediaRankedQuestion(q);
+        default:
+          return `
+            <article class="question-card">
+              <div class="question-title">${tTitle(q)}</div>
+              <div class="section-placeholder" style="padding: 14px 0 4px;">${wipText}</div>
+            </article>
+          `;
+      }
+    }
+
+
+
+    function renderAllSections() {
+      if (!surveyData || !Array.isArray(surveyData.questions)) return;
+
+      const sections = [
+        { id: 'section-player', min: 1, max: 8 },
+        { id: 'section-charm', min: 9, max: 13 },
+        { id: 'section-game', min: 14, max: 17 },
+        { id: 'section-quiz', min: 18, max: 27 }
+      ];
+
+      sections.forEach(({ id, min, max }) => {
+        const container = document.getElementById(id);
+        if (!container) return;
+
+        const qs = surveyData.questions
+          .filter((q) => q.index >= min && q.index <= max)
+          .sort((a, b) => a.index - b.index);
+
+        container.innerHTML = `<div class="question-list">${qs.map(renderSingleQuestion).join('')}</div>`;
+
+        const parentDetails = container.closest('details');
+        if (parentDetails && parentDetails.open) {
+          animateBarsInContainer(container);
+        }
+      });
+    }
+
+    document.querySelectorAll('.survey-accordion').forEach((detailsEl) => {
+      detailsEl.addEventListener('toggle', () => {
+        if (detailsEl.open) {
+          animateBarsInContainer(detailsEl.querySelector('.accordion-body'));
+        }
+      });
+    });
+
+    loadSurveyData();
+
+  </script>
+</body>
+</html>
