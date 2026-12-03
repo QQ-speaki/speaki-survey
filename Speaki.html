@@ -43,7 +43,6 @@
       line-height: 1.6;
     }
 
-    /* 背景飄雪畫布 */
     #snow-canvas {
       position: fixed;
       inset: 0;
@@ -53,7 +52,6 @@
       z-index: 0;
     }
 
-    /* 柔光氛圍裝飾 */
     .ambient-glow {
       position: fixed;
       border-radius: 50%;
@@ -87,7 +85,6 @@
       padding: 36px 20px 80px;
     }
 
-    /* ================= 頂部視覺區 ================= */
     .hero {
       text-align: center;
       padding: 20px 0 48px;
@@ -96,7 +93,6 @@
       align-items: center;
     }
 
-    /* 語系切換列（位於 WINTER SPECIAL SURVEY 正上方） */
     .lang-switcher {
       display: inline-flex;
       flex-wrap: wrap;
@@ -155,7 +151,6 @@
       margin-bottom: 36px;
     }
 
-        /* 非官方與匿名提示標籤 */
     .hero-notices {
       display: flex;
       flex-wrap: wrap;
@@ -178,7 +173,6 @@
       font-weight: 600;
     }
 
-    /* 2x2 表單入口網格 */
     .form-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -242,7 +236,6 @@
       color: var(--text-muted);
     }
 
-    /* 查看統計結果按鈕 */
     .cta-results {
       display: inline-flex;
       align-items: center;
@@ -263,7 +256,6 @@
       box-shadow: 0 14px 30px rgba(224, 82, 82, 0.5);
     }
 
-    /* ================= 分隔過渡區 ================= */
     .divider-section {
       margin: 28px 0 44px;
       text-align: center;
@@ -292,7 +284,6 @@
       color: var(--text-muted);
     }
 
-    /* ================= 統計結果區 #results ================= */
     .results-section {
       scroll-margin-top: 28px;
     }
@@ -312,7 +303,7 @@
       font-size: 0.95rem;
       color: var(--text-muted);
     }
-        /* ================= 1. 總覽數字卡 ================= */
+
     .overview-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -320,13 +311,11 @@
       margin-bottom: 14px;
     }
 
-        /* 數據收集階段：只顯示總人數卡時自動置中 */
     .overview-grid.single-card {
       grid-template-columns: minmax(0, 460px);
       justify-content: center;
     }
 
-    /* 數據收集中預告卡 */
     .teaser-card {
       padding: 40px 28px;
       margin-bottom: 48px;
@@ -359,7 +348,6 @@
       color: var(--text-muted);
       line-height: 1.7;
     }
-
 
     .stat-card {
       position: relative;
@@ -415,7 +403,6 @@
       text-shadow: 0 4px 18px rgba(244, 201, 93, 0.25);
     }
 
-    /* 讓右邊的平均卡片內容上下置中 */
     .stat-card.accent-ice {
       display: flex;
       flex-direction: column;
@@ -423,7 +410,6 @@
       align-items: center;
     }
 
-    /* 放大平均答對題數的數字 */
     .stat-card.accent-ice .stat-value {
       font-size: clamp(2.9rem, 6vw, 4.2rem);
       line-height: 1;
@@ -431,7 +417,6 @@
       text-shadow: 0 4px 18px rgba(137, 194, 217, 0.25);
     }
 
-    /* 拿掉底部說明後，把數字跟標題的間距收緊一點會更置中好看 */
     .stat-card.accent-ice .stat-value-wrap {
       margin-bottom: 0;
     }
@@ -446,14 +431,10 @@
       color: var(--text-muted);
     }
 
-    /* 順手把右邊的 / 10 單位也稍微放大一點，跟大數字比較搭 */
     .stat-card.accent-ice .stat-unit {
       font-size: 1.15rem;
     }
 
-
-    /* 各語言填答人數小標籤 */
-    /* 各語言填答人數小標籤（固定 2x2 等寬） */
     .lang-breakdown {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -495,7 +476,7 @@
         text-align: center;
       }
     }
-        /* ================= 2. 三區收合式統計區塊 ================= */
+
     .accordion-group {
       display: flex;
       flex-direction: column;
@@ -531,7 +512,6 @@
       transition: background 0.2s ease;
     }
 
-    /* 隱藏瀏覽器預設的小三角形 */
     .accordion-header::-webkit-details-marker {
       display: none;
     }
@@ -591,7 +571,6 @@
       color: var(--text-muted);
     }
 
-        /* ================= 共用題目卡片、徽章與進度條 ================= */
     .question-list {
       display: flex;
       flex-direction: column;
@@ -658,8 +637,6 @@
       transform: translateY(-1px);
     }
 
-
-
     .option-rows {
       display: flex;
       flex-direction: column;
@@ -714,7 +691,7 @@
       background: linear-gradient(90deg, #4f9ec4, #9ad4eb);
       transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    /* 共用冠軍／最高峰高亮（卡片底色、文字、發光金條一次搞定） */
+
     .q1-top3-card.is-top1,
     .media-option-row.is-top1,
     .seq-row.is-peak {
@@ -734,7 +711,6 @@
       box-shadow: 0 0 10px rgba(244, 201, 93, 0.45);
     }
 
-        /* 測驗題正解高亮（薄荷綠，與一般排行金色做出區隔） */
     .media-option-row.is-correct {
       background: linear-gradient(135deg, rgba(116, 224, 168, 0.16), rgba(255, 255, 255, 0.04));
       border-color: rgba(116, 224, 168, 0.5);
@@ -764,8 +740,6 @@
       white-space: nowrap;
     }
 
-
-    /* ================= 第 1 題：前 3 名卡片 + 其餘精簡標籤 ================= */
     .q1-top3-list {
       display: flex;
       flex-direction: column;
@@ -829,7 +803,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* ================= 圖文排行元件（第 10, 11, 12, 13, 18 題） ================= */
     .media-option-row {
       display: flex;
       align-items: center;
@@ -858,7 +831,6 @@
       border-color: rgba(244, 201, 93, 0.55);
     }
 
-    /* 點擊縮圖放大預覽（燈箱） */
     .img-lightbox {
       position: fixed;
       inset: 0;
@@ -901,7 +873,6 @@
       text-align: center;
     }
 
-
     .media-option-content {
       flex: 1;
       min-width: 0;
@@ -910,11 +881,10 @@
       gap: 6px;
     }
 
-        /* ================= 分段比例條元件（第 2, 3, 7, 8 題） ================= */
     .stacked-bar-track {
       display: flex;
       width: 100%;
-      height: 26px; /* 稍微加高，讓數字有呼吸空間 */
+      height: 26px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
       overflow: hidden;
@@ -930,13 +900,12 @@
       justify-content: center;
       font-size: 0.78rem;
       font-weight: 700;
-      color: #0f1d2e; /* 深色字配亮色光條最清晰 */
+      color: #0f1d2e;
       white-space: nowrap;
       overflow: hidden;
       font-variant-numeric: tabular-nums;
       transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
 
     .stacked-segment:first-child {
       border-radius: 999px 0 0 999px;
@@ -996,12 +965,11 @@
       color: var(--text-main);
     }
 
-        /* ================= 時序／等級分布圖（第 4, 5, 6 題） ================= */
     .seq-list {
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: 6px; /* 收緊上下間距，更容易看出分布形狀 */
+      gap: 6px;
     }
 
     .seq-row {
@@ -1014,8 +982,6 @@
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.06);
     }
-
-
 
     @media (max-width: 600px) {
       .question-card {
@@ -1037,10 +1003,6 @@
         height: 58px;
         border-radius: 10px;
       }
-    }
-
-
-    @media (max-width: 600px) {
       .accordion-header {
         padding: 18px 20px;
       }
@@ -1059,7 +1021,6 @@
       color: rgb(183, 201, 220);
     }
 
-        /* 頁尾意見回饋按鈕 */
     .feedback-btn {
       display: inline-flex;
       align-items: center;
@@ -1086,7 +1047,6 @@
       transform: translateY(-2px);
     }
 
-    /* 右下角回到頂部浮動按鈕 */
     .back-to-top {
       position: fixed;
       right: 24px;
@@ -1126,8 +1086,6 @@
       transform: translateY(-3px);
     }
 
-
-    /* 手機版微調 */
     @media (max-width: 600px) {
       .page-wrapper {
         padding: 24px 16px 64px;
@@ -1139,27 +1097,22 @@
         font-size: 0.8rem;
         padding: 6px 11px;
       }
-
       .back-to-top {
         right: 16px;
         bottom: 20px;
         width: 42px;
         height: 42px;
       }
-
     }
   </style>
 </head>
 <body>
-  <!-- 飄雪背景 -->
   <canvas id="snow-canvas"></canvas>
   <div class="ambient-glow glow-1"></div>
   <div class="ambient-glow glow-2"></div>
 
   <div class="page-wrapper">
-    <!-- ==================== 頂部視覺區 ==================== -->
     <header class="hero">
-      <!-- 四國語言切換列 -->
       <nav class="lang-switcher" aria-label="Language Switcher">
         <button class="lang-btn active" data-lang="zh">中文</button>
         <button class="lang-btn" data-lang="en">English</button>
@@ -1170,21 +1123,16 @@
       <h1 class="hero-title" data-i18n="heroTitle">
         斯皮奇 MMORPG <span>趣味調查</span>
       </h1>
-            <p class="hero-subtitle" data-i18n="heroSubtitle">
+      <p class="hero-subtitle" data-i18n="heroSubtitle">
         歡迎各位斯皮奇來到冬日廣場！<br>選擇語言填寫趣味問卷，往下滑就能看看大家的統計與排行喔。
       </p>
 
-            <!-- 非官方與全匿名提示 -->
       <div class="hero-notices">
         <span class="notice-pill" data-i18n="fanBadge">⛄ 粉絲自製・非官方問卷</span>
         <span class="notice-pill" data-i18n="anonBadge">🔒 全匿名問卷</span>
       </div>
 
-
-
-      <!-- 2x2 Google 表單入口按鈕 -->
       <div class="form-grid">
-        <!-- 貼上繁體中文表單網址 -->
         <a class="form-card" href="https://forms.gle/razpX58gVDLCFPkJA" target="_blank" rel="noopener noreferrer">
           <div class="form-card-top">
             <span class="form-lang-name">中文</span>
@@ -1193,7 +1141,6 @@
           <span class="form-card-desc">前往填寫中文版問卷</span>
         </a>
 
-        <!-- 貼上英文表單網址 -->
         <a class="form-card" href="https://forms.gle/6XgwdPsKUMsi2PXD6" target="_blank" rel="noopener noreferrer">
           <div class="form-card-top">
             <span class="form-lang-name">English</span>
@@ -1202,7 +1149,6 @@
           <span class="form-card-desc">Take the survey in English</span>
         </a>
 
-        <!-- 貼上日文表單網址 -->
         <a class="form-card" href="https://forms.gle/hmdgh3FnAvKtztmB7" target="_blank" rel="noopener noreferrer">
           <div class="form-card-top">
             <span class="form-lang-name">日本語</span>
@@ -1211,7 +1157,6 @@
           <span class="form-card-desc">日本語版アンケートに回答する</span>
         </a>
 
-        <!-- 貼上韓文表單網址 -->
         <a class="form-card" href="https://forms.gle/kHcEDroKwKxjbgK7A" target="_blank" rel="noopener noreferrer">
           <div class="form-card-top">
             <span class="form-lang-name">한국어</span>
@@ -1221,14 +1166,12 @@
         </a>
       </div>
 
-      <!-- 平滑捲動至結果區 -->
       <a href="#results" class="cta-results">
         <span data-i18n="viewResultsBtn">查看統計結果</span>
         <span>↓</span>
       </a>
     </header>
 
-    <!-- ==================== 分隔過渡區 ==================== -->
     <section class="divider-section">
       <div class="divider-line">✨ ❄️ ✨</div>
       <p class="divider-note" data-i18n="dividerNote">
@@ -1236,7 +1179,6 @@
       </p>
     </section>
 
-    <!-- ==================== 統計結果與排行榜區 ==================== -->
     <main id="results" class="results-section">
       <div class="results-header">
         <h2 class="results-title" data-i18n="resultsTitle">問卷統計結果</h2>
@@ -1245,13 +1187,7 @@
         </p>
       </div>
 
-      <!-- 接下來會由上往下逐一添加：
-           1. 總覽數字卡（總填答人數、小測驗平均分數）
-           2. 重點排行區（帶縮圖＋金銀銅徽章＋進度條）
-           3. 各類統計圖表區（橫向長條圖／直向長條圖／甜甜圈圖） -->
-              <!-- 1. 總覽數字卡 -->
       <section class="overview-grid" id="overview-section">
-        <!-- 卡片一：總填答人數 -->
         <div class="stat-card">
           <div class="stat-label" data-i18n="statTotalLabel">總填答人數</div>
           <div class="stat-value-wrap">
@@ -1266,7 +1202,6 @@
           </div>
         </div>
 
-        <!-- 卡片二：平均答對題數 -->
         <div class="stat-card accent-ice">
           <div class="stat-label" data-i18n="statAvgLabel">平均答對題數</div>
           <div class="stat-value-wrap">
@@ -1274,21 +1209,17 @@
             <span class="stat-unit">/ 10</span>
           </div>
         </div>
-
       </section>
 
       <div class="updated-at" id="updated-at"></div>
 
-            <!-- 數據收集中預告卡（公開結果後會自動隱藏） -->
       <section class="teaser-card" id="results-teaser" style="display: none;">
         <div class="teaser-icon">❄️</div>
         <h3 class="teaser-title" data-i18n="teaserTitle">調查中！</h3>
         <p class="teaser-desc" data-i18n="teaserDesc">斯皮奇們正冒著大雪趕來報到中 ❄️ 快往上滑一起參加！</p>
       </section>
 
-
       <section class="accordion-group">
-        <!-- 第一區：玩家調查 (Q1~Q8) -->
         <details class="survey-accordion">
           <summary class="accordion-header">
             <div class="accordion-title-wrap">
@@ -1303,7 +1234,6 @@
           </div>
         </details>
 
-        <!-- 第二區：斯皮奇魅力調查 (Q9~Q13) -->
         <details class="survey-accordion">
           <summary class="accordion-header">
             <div class="accordion-title-wrap">
@@ -1318,7 +1248,6 @@
           </div>
         </details>
 
-        <!-- 第三區：遊戲與更新 (Q14~Q17) -->
         <details class="survey-accordion">
           <summary class="accordion-header">
             <div class="accordion-title-wrap">
@@ -1333,7 +1262,6 @@
           </div>
         </details>
 
-        <!-- 第四區：測驗解答 (Q18~Q27) -->
         <details class="survey-accordion">
           <summary class="accordion-header">
             <div class="accordion-title-wrap">
@@ -1348,7 +1276,6 @@
           </div>
         </details>
       </section>
-
     </main>
 
     <footer>
@@ -1357,15 +1284,12 @@
       </a>
       <p>Made by QQ</p>
     </footer>
-
   </div>
 
-  <!-- 回到頂部按鈕 -->
   <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">↑</button>
 
   <script>
-    /* ================= 四國語言字典 ================= */
-        const i18n = {
+    const i18n = {
       zh: {
         heroTitle: '斯皮奇 MMORPG <span>趣味調查</span>',
         heroSubtitle: '歡迎各位斯皮奇來到冬日廣場！<br>選擇語言填寫趣味問卷，往下滑就能看看大家的統計與排行喔。',
@@ -1395,21 +1319,22 @@
         teaserTitle: '調查中！',
         teaserDesc: '斯皮奇們正冒著大雪趕來報到中 ❄️ 快往上滑一起參加！'
       },
-      en: { feedbackBtn: '💬 Send Feedback',
+      en: {
+        feedbackBtn: '💬 Send Feedback',
         teaserTitle: 'Survey in Progress!',
         teaserDesc: 'Speaki are braving the snow to check in ❄️ Scroll up and join us!'
-       },
-      ja: { feedbackBtn: '💬 フィードバックを送る',
+      },
+      ja: {
+        feedbackBtn: '💬 フィードバックを送る',
         teaserTitle: '調査中！',
         teaserDesc: 'スピーキーたちが大雪の中かけつけ中 ❄️ 上へスクロールして一緒に参加しよう！'
-       },
-      ko: { feedbackBtn: '💬 피드백 보내기',
+      },
+      ko: {
+        feedbackBtn: '💬 피드백 보내기',
         teaserTitle: '설문 진행 중!',
         teaserDesc: '스피키들이 폭설을 뚫고 달려오는 중 ❄️ 위로 스크롤해서 함께 참여해 보세요!'
-       }
+      }
     };
-
-
 
     function setLanguage(lang) {
       const dict = i18n[lang] || i18n.zh;
@@ -1427,12 +1352,10 @@
       document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : lang;
     }
 
-    // 綁定語言切換按鈕
     document.querySelectorAll('.lang-btn').forEach(btn => {
       btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
     });
 
-    // 自動偵測網址語言參數（支援 ?lang=ja 或 #results?lang=ja）
     (function initLanguageFromURL() {
       const searchParams = new URLSearchParams(window.location.search);
       let lang = searchParams.get('lang');
@@ -1446,7 +1369,6 @@
         setLanguage(lang);
       }
 
-      // 若網址帶有 #results，載入後平滑捲動至結果區
       if (window.location.hash.startsWith('#results')) {
         const target = document.getElementById('results');
         if (target) {
@@ -1455,7 +1377,6 @@
       }
     })();
 
-    /* ================= 輕量級冬夜飄雪動畫 ================= */
     (function initSnow() {
       const canvas = document.getElementById('snow-canvas');
       const ctx = canvas.getContext('2d');
@@ -1500,12 +1421,9 @@
       resize();
       draw();
     })();
-        /* ================= 串接試算表 API 與總覽數字卡 ================= */
-    // 請把這裡換成你真正的 Google Apps Script /exec 網址
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwLp-Jv_RQ0i0AA8-J8DtbAahY4BdKI_kkrjfsHIrku-PZwE_IdICRcJJ-A993w4Od8GA/exec';
 
-        // ★ 一鍵公開開關：false = 僅顯示累積人數＋預告卡；true = 公開完整統計與解答
-    const IS_RESULTS_OPEN = false;
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwLp-Jv_RQ0i0AA8-J8DtbAahY4BdKI_kkrjfsHIrku-PZwE_IdICRcJJ-A993w4Od8GA/exec';
+    const IS_RESULTS_OPEN = true; //chage to true / false
 
     function applyResultsVisibility() {
       const overviewGrid = document.getElementById('overview-section');
@@ -1527,12 +1445,10 @@
     }
     applyResultsVisibility();
 
-
     let surveyData = null;
     let overviewAnimated = false;
     let currentLang = 'zh';
 
-    // 讓切換語言時也能即時更新「最後更新時間」的前綴字
     const originalSetLanguage = setLanguage;
     setLanguage = function(lang) {
       currentLang = i18n[lang] ? lang : 'zh';
@@ -1541,13 +1457,11 @@
       renderAllSections();
     };
 
-
-    // 數字平滑跳動動畫
     function animateNumber(el, target, decimals = 0, duration = 1100) {
       const startTime = performance.now();
       function update(now) {
         const progress = Math.min((now - startTime) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+        const eased = 1 - Math.pow(1 - progress, 3);
         const current = target * eased;
         el.textContent = decimals > 0 ? current.toFixed(decimals) : Math.round(current).toLocaleString();
         if (progress < 1) {
@@ -1559,7 +1473,6 @@
       requestAnimationFrame(update);
     }
 
-    // 從 scoreDistribution 計算平均分數
     function calcAverageScore(scoreDist) {
       if (!scoreDist) return 0;
       let totalScore = 0;
@@ -1571,7 +1484,6 @@
       return totalPeople > 0 ? totalScore / totalPeople : 0;
     }
 
-    // 渲染最後更新時間
     function renderUpdatedTime() {
       const el = document.getElementById('updated-at');
       if (!el || !surveyData || !surveyData.updatedAt) return;
@@ -1587,14 +1499,12 @@
       el.textContent = `${prefix}${formatted}`;
     }
 
-    // 渲染總覽數字卡
     function renderOverview() {
       if (!surveyData) return;
 
       const total = Number(surveyData.totalResponses) || 0;
       const avg = calcAverageScore(surveyData.scoreDistribution);
 
-      // 更新四國語言小標籤
       const byLang = surveyData.byLanguage || {};
       const breakdownEl = document.getElementById('lang-breakdown');
       if (breakdownEl) {
@@ -1608,7 +1518,6 @@
 
       renderUpdatedTime();
 
-      // 捲動到總覽區時才觸發數字跳動
       const overviewEl = document.getElementById('overview-section');
       const totalEl = document.getElementById('stat-total');
       const avgEl = document.getElementById('stat-avg');
@@ -1630,26 +1539,22 @@
       observer.observe(overviewEl);
     }
 
-    // 載入 JSON 資料
-    // 載入 JSON 資料
     async function loadSurveyData() {
       try {
         const res = await fetch(API_URL);
         if (!res.ok) throw new Error('HTTP error ' + res.status);
         surveyData = await res.json();
-        syncTranslationsFromAPI(); // ★ 先把試算表的四國翻譯同步進來
+        syncTranslationsFromAPI();
         renderOverview();
       } catch (err) {
         console.error('無法載入問卷資料：', err);
       }
     }
 
-       // 小幫手：把多餘空白統一成單一空白，避免表單與對照表因為差一個空白而對不上
     function normKey(str) {
       return String(str || '').replace(/\s+/g, ' ').trim();
     }
 
-    // 將 API 回傳的翻譯整理好（同時統一空白）並合併進 i18n
     const normalizedTitles = { en: {}, ja: {}, ko: {} };
     const normalizedOptions = { en: {}, ja: {}, ko: {} };
 
@@ -1663,7 +1568,6 @@
         });
       }
 
-      // 整理題目標題與選項翻譯，把鍵名都做過空白統一
       ['en', 'ja', 'ko'].forEach((lang) => {
         normalizedTitles[lang] = {};
         const rawTitles = surveyData?.translations?.titles?.[lang] || {};
@@ -1687,20 +1591,16 @@
       setLanguage(currentLang);
     }
 
-    // 取得翻譯後的題目標題
     function tTitle(q) {
       if (currentLang === 'zh') return q.title;
       return normalizedTitles[currentLang]?.[normKey(q.title)] || q.title;
     }
 
-    // 取得翻譯後的選項文字
     function tOption(q, label) {
       if (currentLang === 'zh') return label;
       return normalizedOptions[currentLang]?.[normKey(q.title)]?.[normKey(label)] || label;
     }
 
-
-        /* ================= 圖片對照表（第 10, 11, 12, 13, 18 題） ================= */
     const OPTION_IMAGES = {
       9: {
         '斯皮奇': './images/q10/speaki.png',
@@ -1763,8 +1663,6 @@
       });
     }
 
-
-    // 第 1 題：前 3 名卡片 + 第 4 名以後精簡標籤
     function renderQ1Country(q) {
       const dict = { ...i18n.zh, ...(i18n[currentLang] || {}) };
       const votesText = dict.votesUnit || '票';
@@ -1774,7 +1672,7 @@
         .sort((a, b) => b[1] - a[1]);
 
       const totalVotes = entries.reduce((sum, [, cnt]) => sum + cnt, 0);
-      const maxCount = entries.length > 0 ? entries[0][1] : 0; // entries 已由高到低排好，第 0 筆就是最高票
+      const maxCount = entries.length > 0 ? entries[0][1] : 0;
       const top3 = entries.slice(0, 3);
       const others = entries.slice(3);
 
@@ -1797,7 +1695,6 @@
           </div>
         `;
       }).join('');
-
 
       const othersHtml = others.length > 0 ? `
         <div class="q1-other-label">${otherLabel}</div>
@@ -1828,8 +1725,6 @@
       `;
     }
 
-    // 第 9, 10, 11, 12, 15 題：圖文排行條
-    // 第 9, 10, 11, 12, 15 題：圖文排行條（長條寬度以最高票為基準拉滿）
     function renderMediaRankedQuestion(q) {
       const dict = { ...i18n.zh, ...(i18n[currentLang] || {}) };
       const votesText = dict.votesUnit || '票';
@@ -1839,14 +1734,14 @@
         .sort((a, b) => b[1] - a[1]);
 
       const totalVotes = entries.reduce((sum, [, cnt]) => sum + cnt, 0);
-      const maxCount = entries.length > 0 ? entries[0][1] : 0; // 已由高到低排好，第 0 筆就是最高票
+      const maxCount = entries.length > 0 ? entries[0][1] : 0;
 
       const rowsHtml = entries.map(([label, count], idx) => {
         const pct = totalVotes > 0 ? ((count / totalVotes) * 100).toFixed(1) : '0.0';
         const barWidth = maxCount > 0 ? ((count / maxCount) * 100).toFixed(1) : '0';
         const medal = idx < 3 ? `<span class="rank-badge">${RANK_MEDALS[idx]}</span>` : '';
-        const imgSrc = imageMap[label] || ''; // 用原中文鍵名找圖片
-        const displayLabel = tOption(q, label); // 顯示時才轉成對應語言
+        const imgSrc = imageMap[label] || '';
+        const displayLabel = tOption(q, label);
         const thumbHtml = imgSrc
           ? `<img class="option-thumb" src="${imgSrc}" alt="${displayLabel}" loading="lazy" onerror="this.style.display='none'">`
           : '';
@@ -1880,7 +1775,6 @@
         ? `<a class="question-play-btn" href="https://youtu.be/YmN1AW1mUi4" target="_blank" rel="noopener noreferrer">▶ ${playLabelMap[currentLang] || playLabelMap.zh}</a>`
         : '';
 
-
       return `
         <article class="question-card">
           <div class="question-header">
@@ -1890,14 +1784,10 @@
           <div class="option-rows">${rowsHtml}</div>
         </article>
       `;
-
     }
 
-
-    // 分段比例條專用配色（依占比由高到低分配）
     const STACKED_COLORS = ['#f4c95d', '#89c2d9', '#e07a7a', '#74e0a8', '#b79ced', '#94a3b8'];
 
-    // 第 2, 3, 7, 8 題：100% 分段比例條 + 下方圖例卡片
     function renderStackedBarQuestion(q) {
       const dict = { ...i18n.zh, ...(i18n[currentLang] || {}) };
       const votesText = dict.votesUnit || '票';
@@ -1912,11 +1802,9 @@
         const pct = pctNum.toFixed(1);
         const color = STACKED_COLORS[idx % STACKED_COLORS.length];
         const displayLabel = tOption(q, label);
-        // 寬度 >= 10% 才把數字放進光條，避免太窄擠壓變形
         const innerText = pctNum >= 10 ? `${Math.round(pctNum)}%` : '';
         return `<div class="stacked-segment" style="background: ${color};" data-width="${pct}%" title="${displayLabel}: ${pct}%">${innerText}</div>`;
       }).join('');
-
 
       const legendHtml = entries.map(([label, count], idx) => {
         const pct = totalVotes > 0 ? ((count / totalVotes) * 100).toFixed(1) : '0.0';
@@ -1945,7 +1833,6 @@
       `;
     }
 
-        /* ================= 固定自然順序表（第 4, 5, 6 題） ================= */
     const ORDERED_OPTIONS = {
       4: [
         '8月 (創世元老斯皮奇)',
@@ -1968,20 +1855,16 @@
       ]
     };
 
-    // 第 4, 5, 6 題：固定順序的時序／等級分布圖
-        // 第 4, 5, 6 題：固定順序的時序／等級分布圖（長條寬度以最高票為基準拉滿）
     function renderSequenceQuestion(q) {
       const dict = { ...i18n.zh, ...(i18n[currentLang] || {}) };
       const votesText = dict.votesUnit || '票';
       const rawCounts = q.counts || {};
 
-      // 用 normKey 建立查詢表，避免空白差異
       const countLookup = {};
       for (const [k, v] of Object.entries(rawCounts)) {
         countLookup[normKey(k)] = Number(v) || 0;
       }
 
-      // 依固定順序取出票數；若資料裡有額外未列出的選項（如「其他」），順手補在最後
       const fixedOrder = ORDERED_OPTIONS[q.index] || Object.keys(rawCounts);
       const usedKeys = new Set();
       const entries = fixedOrder.map((label) => {
@@ -2032,14 +1915,12 @@
       `;
     }
 
-        /* ================= 測驗題正解對照表（第 18～27 題，請填繁中選項文字） ================= */
-    /* ================= 測驗題正解對照表（單選填字串，多選用陣列包起來） ================= */
     const QUIZ_ANSWERS = {
       18: '世界樹教團',
-      19: ['寧琉', '???'], // 多選題像這樣用中括號包起來就好
+      19: ['寧琉', '???'],
       20: '南瓜',
       21: '寧琉',
-      22: ['輕輕撫摸斯皮奇頭頂','跪在田裡跟南瓜做朋友'],
+      22: ['輕輕撫摸斯皮奇頭頂', '跪在田裡跟南瓜做朋友'],
       23: '陽風森林',
       24: '森林妖精',
       25: '黎明根鬚洞窟',
@@ -2047,13 +1928,11 @@
       27: 'GMDT'
     };
 
-    // 第 18～27 題：測驗解答（支援單選與多選正解高亮）
     function renderQuizQuestion(q) {
       const dict = { ...i18n.zh, ...(i18n[currentLang] || {}) };
       const votesText = dict.votesUnit || '票';
       const correctText = dict.correctLabel || '✓ 正解';
 
-      // 不論是單選字串或多選陣列，統一整理成 Set 方便比對
       const rawAns = QUIZ_ANSWERS[q.index];
       const answerSet = new Set(
         (Array.isArray(rawAns) ? rawAns : rawAns ? [rawAns] : []).map(normKey)
@@ -2101,8 +1980,6 @@
       `;
     }
 
-
-
     function renderSingleQuestion(q) {
       const dict = { ...i18n.zh, ...(i18n[currentLang] || {}) };
       const wipText = dict.designInProgress || '✨ 此題視覺版型設計中';
@@ -2141,8 +2018,6 @@
       }
     }
 
-
-
     function renderAllSections() {
       if (!IS_RESULTS_OPEN) return;
       if (!surveyData || !Array.isArray(surveyData.questions)) return;
@@ -2179,7 +2054,6 @@
       });
     });
 
-        // 點擊任何選項縮圖放大預覽（支援靜態圖與 GIF）
     (function initImageLightbox() {
       const lightbox = document.createElement('div');
       lightbox.className = 'img-lightbox';
@@ -2204,7 +2078,6 @@
       });
     })();
 
-        // 右下角回到頂部按鈕
     (function initBackToTop() {
       const btn = document.getElementById('back-to-top');
       if (!btn) return;
@@ -2218,9 +2091,7 @@
       });
     })();
 
-
     loadSurveyData();
-
   </script>
 </body>
 </html>
