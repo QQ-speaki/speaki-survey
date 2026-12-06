@@ -87,7 +87,7 @@
 
     .hero {
       text-align: center;
-      padding: 20px 0 48px;
+      padding: 20px 0 36px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -173,78 +173,16 @@
       font-weight: 600;
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      width: 100%;
-      max-width: 680px;
-      margin-bottom: 32px;
-    }
-
-    .form-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
-      padding: 20px 22px;
-      border-radius: 18px;
-      background: var(--glass-bg);
-      border: 1px solid var(--glass-border);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: var(--text-main);
-      text-decoration: none;
-      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .form-card:hover {
-      transform: translateY(-4px);
-      background: var(--glass-bg-hover);
-      border-color: rgba(244, 201, 93, 0.55);
-      box-shadow: 0 16px 36px rgba(4, 12, 24, 0.5);
-    }
-
-    .form-card-top {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .form-lang-name {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .form-arrow {
-      font-size: 1.25rem;
-      color: var(--gold);
-      transition: transform 0.25s ease;
-    }
-
-    .form-card:hover .form-arrow {
-      transform: translateX(4px);
-    }
-
-    .form-card-desc {
-      font-size: 1rem;
-      color: var(--text-muted);
-    }
-
     .cta-results {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 14px 28px;
+      padding: 14px 30px;
+      margin-bottom: 32px;
       border-radius: 999px;
       background: linear-gradient(135deg, var(--berry) 0%, #c63b3b 100%);
       color: #ffffff;
-      font-size: 1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       text-decoration: none;
       box-shadow: 0 10px 26px rgba(224, 82, 82, 0.38);
@@ -256,8 +194,69 @@
       box-shadow: 0 14px 30px rgba(224, 82, 82, 0.5);
     }
 
+    .survey-links-wrap {
+      width: 100%;
+      max-width: 760px;
+    }
+
+    .survey-links-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      margin-bottom: 8px;
+    }
+
+    .form-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text-main);
+      text-decoration: none;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .form-card:hover {
+      transform: translateY(-2px);
+      background: var(--glass-bg-hover);
+      border-color: rgba(244, 201, 93, 0.55);
+      box-shadow: 0 10px 24px rgba(4, 12, 24, 0.45);
+    }
+
+    .form-lang-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+    }
+
+    .form-arrow {
+      font-size: 0.95rem;
+      color: var(--gold);
+      transition: transform 0.25s ease;
+    }
+
+    .form-card:hover .form-arrow {
+      transform: translateX(3px);
+    }
+
     .divider-section {
-      margin: 28px 0 44px;
+      margin: 12px 0 28px;
       text-align: center;
     }
 
@@ -266,7 +265,6 @@
       align-items: center;
       justify-content: center;
       gap: 16px;
-      margin-bottom: 14px;
       color: var(--gold);
       font-size: 1.1rem;
     }
@@ -277,11 +275,6 @@
       flex: 1;
       height: 1px;
       background: linear-gradient(90deg, transparent, rgba(244, 201, 93, 0.45), transparent);
-    }
-
-    .divider-note {
-      font-size: 0.95rem;
-      color: var(--text-muted);
     }
 
     .results-section {
@@ -983,6 +976,12 @@
       border: 1px solid rgba(255, 255, 255, 0.06);
     }
 
+    @media (max-width: 680px) {
+      .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 600px) {
       .question-card {
         padding: 15px 14px;
@@ -1011,6 +1010,19 @@
       }
       .accordion-body {
         padding: 6px 18px 20px;
+      }
+      .page-wrapper {
+        padding: 24px 16px 64px;
+      }
+      .lang-btn {
+        font-size: 0.8rem;
+        padding: 6px 11px;
+      }
+      .back-to-top {
+        right: 16px;
+        bottom: 20px;
+        width: 42px;
+        height: 42px;
       }
     }
 
@@ -1085,25 +1097,6 @@
       color: #162231;
       transform: translateY(-3px);
     }
-
-    @media (max-width: 600px) {
-      .page-wrapper {
-        padding: 24px 16px 64px;
-      }
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-      .lang-btn {
-        font-size: 0.8rem;
-        padding: 6px 11px;
-      }
-      .back-to-top {
-        right: 16px;
-        bottom: 20px;
-        width: 42px;
-        height: 42px;
-      }
-    }
   </style>
 </head>
 <body>
@@ -1124,59 +1117,47 @@
         斯皮奇 MMORPG <span>趣味調查</span>
       </h1>
       <p class="hero-subtitle" data-i18n="heroSubtitle">
-        歡迎各位斯皮奇來到冬日廣場！<br>選擇語言填寫趣味問卷，往下滑就能看看大家的統計與排行喔。
+        調查結果正式公開！<br>往下滑就能看看大家的統計排行與測驗解答，還沒填過的斯皮奇也歡迎隨時補填喔。
       </p>
 
       <div class="hero-notices">
-        <span class="notice-pill" data-i18n="fanBadge">⛄ 粉絲自製・非官方問卷</span>
-        <span class="notice-pill" data-i18n="anonBadge">🔒 全匿名問卷</span>
-      </div>
-
-      <div class="form-grid">
-        <a class="form-card" href="https://forms.gle/razpX58gVDLCFPkJA" target="_blank" rel="noopener noreferrer">
-          <div class="form-card-top">
-            <span class="form-lang-name">中文</span>
-            <span class="form-arrow">→</span>
-          </div>
-          <span class="form-card-desc">前往填寫中文版問卷</span>
-        </a>
-
-        <a class="form-card" href="https://forms.gle/6XgwdPsKUMsi2PXD6" target="_blank" rel="noopener noreferrer">
-          <div class="form-card-top">
-            <span class="form-lang-name">English</span>
-            <span class="form-arrow">→</span>
-          </div>
-          <span class="form-card-desc">Take the survey in English</span>
-        </a>
-
-        <a class="form-card" href="https://forms.gle/hmdgh3FnAvKtztmB7" target="_blank" rel="noopener noreferrer">
-          <div class="form-card-top">
-            <span class="form-lang-name">日本語</span>
-            <span class="form-arrow">→</span>
-          </div>
-          <span class="form-card-desc">日本語版アンケートに回答する</span>
-        </a>
-
-        <a class="form-card" href="https://forms.gle/kHcEDroKwKxjbgK7A" target="_blank" rel="noopener noreferrer">
-          <div class="form-card-top">
-            <span class="form-lang-name">한국어</span>
-            <span class="form-arrow">→</span>
-          </div>
-          <span class="form-card-desc">한국어 설문조사 참여하기</span>
-        </a>
+        <span class="notice-pill" data-i18n="fanBadge">⛄ 粉絲自製・全匿名調查</span>
       </div>
 
       <a href="#results" class="cta-results">
-        <span data-i18n="viewResultsBtn">查看統計結果</span>
+        <span data-i18n="viewResultsBtn">查看統計結果與解答</span>
         <span>↓</span>
       </a>
+
+      <div class="survey-links-wrap">
+        <p class="survey-links-label" data-i18n="fillSurveyPrompt">還沒填過？歡迎隨時補填：</p>
+        <div class="form-grid">
+          <a class="form-card" href="https://forms.gle/razpX58gVDLCFPkJA" target="_blank" rel="noopener noreferrer">
+            <span class="form-lang-name">中文問卷</span>
+            <span class="form-arrow">→</span>
+          </a>
+
+          <a class="form-card" href="https://forms.gle/6XgwdPsKUMsi2PXD6" target="_blank" rel="noopener noreferrer">
+            <span class="form-lang-name">English Survey</span>
+            <span class="form-arrow">→</span>
+          </a>
+
+          <a class="form-card" href="https://forms.gle/hmdgh3FnAvKtztmB7" target="_blank" rel="noopener noreferrer">
+            <span class="form-lang-name">日本語アンケート</span>
+            <span class="form-arrow">→</span>
+          </a>
+
+          <a class="form-card" href="https://forms.gle/kHcEDroKwKxjbgK7A" target="_blank" rel="noopener noreferrer">
+            <span class="form-lang-name">한국어 설문</span>
+            <span class="form-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
     </header>
 
     <section class="divider-section">
       <div class="divider-line">✨ ❄️ ✨</div>
-      <p class="divider-note" data-i18n="dividerNote">
-        下方數據整合自中文、英文、日語與韓語 四國語言表單，並持續更新中。
-      </p>
     </section>
 
     <main id="results" class="results-section">
@@ -1292,10 +1273,11 @@
     const i18n = {
       zh: {
         heroTitle: '斯皮奇 MMORPG <span>趣味調查</span>',
-        heroSubtitle: '歡迎各位斯皮奇來到冬日廣場！<br>選擇語言填寫趣味問卷，往下滑就能看看大家的統計與排行喔。',
+        heroSubtitle: '調查結果正式公開！<br>往下滑就能看看大家的統計排行與測驗解答，還沒填過的斯皮奇也歡迎隨時補填喔。',
         fanBadge: '⛄ 粉絲自製・非官方問卷',
         anonBadge: '🔒 全匿名問卷',
-        viewResultsBtn: '查看統計結果',
+        viewResultsBtn: '查看統計結果與解答',
+        fillSurveyPrompt: '還沒填過？歡迎隨時補填：',
         dividerNote: '下方數據整合自中文、英文、日語與韓語 四國語言表單，並持續更新中。',
         resultsTitle: '趣味調查統計結果',
         resultsSubtitle: '一起來看看斯皮奇們都選了些什麼吧！',
@@ -1315,25 +1297,14 @@
         otherRegionsLabel: '其他地區分布',
         designInProgress: '✨ 此題視覺版型設計中',
         correctLabel: '✓ 正解',
+        mostMissedBadge: '🔥 最多人答錯',
         feedbackBtn: '💬 意見回饋',
         teaserTitle: '調查進行中 ⏳',
         teaserDesc: '結果公開：12/6 (日) 20:00 (台灣) / 21:00 (韓國)（之後即時更新）'
       },
-      en: {
-        feedbackBtn: '💬 Send Feedback',
-        teaserTitle: 'Survey in Progress ⏳',
-        teaserDesc: 'Results reveal: Dec 6 (Sun) 21:00 KST (live updates afterward)'
-      },
-      ja: {
-        feedbackBtn: '💬 フィードバックを送る',
-        teaserTitle: 'アンケート実施中 ⏳',
-        teaserDesc: '結果公開：12/6(日) 21:00 (KST)（以降リアルタイム更新）'
-      },
-      ko: {
-        feedbackBtn: '💬 피드백 보내기',
-        teaserTitle: '설문 진행 중 ⏳',
-        teaserDesc: '결과 공개: 12/6(일) 21:00 (KST) (이후 실시간 업데이트)'
-      }
+      en: {},
+      ja: {},
+      ko: {}
     };
 
     function setLanguage(lang) {
@@ -1423,7 +1394,7 @@
     })();
 
     const API_URL = 'https://script.google.com/macros/s/AKfycbwLp-Jv_RQ0i0AA8-J8DtbAahY4BdKI_kkrjfsHIrku-PZwE_IdICRcJJ-A993w4Od8GA/exec';
-    const IS_RESULTS_OPEN = false; //chage to true / false
+    const IS_RESULTS_OPEN = true; //chage to true / false
 
     function applyResultsVisibility() {
       const overviewGrid = document.getElementById('overview-section');
@@ -1647,7 +1618,6 @@
         '午餐時間': './images/q18/lunch.png',
         'Speaking (漢堡打工)': './images/q18/burger.png',
         '雪原開拓': './images/q18/snowfield.png',
-        'new game#12': './images/q18/newgame12.png'
       }
     };
 
@@ -1736,12 +1706,22 @@
       const totalVotes = entries.reduce((sum, [, cnt]) => sum + cnt, 0);
       const maxCount = entries.length > 0 ? entries[0][1] : 0;
 
+            const q17OtherNoteMap = {
+        zh: '（手寫許願將整理分享並轉達 GMDT）',
+        en: ' (Write-ins will be shared & sent to GMDT)',
+        ja: '（自由回答は後日共有＆GMDTへ伝達）',
+        ko: ' (기타 의견은 추후 공유 및 GMDT 전달)'
+      };
+
       const rowsHtml = entries.map(([label, count], idx) => {
         const pct = totalVotes > 0 ? ((count / totalVotes) * 100).toFixed(1) : '0.0';
         const barWidth = maxCount > 0 ? ((count / maxCount) * 100).toFixed(1) : '0';
         const medal = idx < 3 ? `<span class="rank-badge">${RANK_MEDALS[idx]}</span>` : '';
         const imgSrc = imageMap[label] || '';
         const displayLabel = tOption(q, label);
+        const extraNote = (q.index === 17 && normKey(label) === '其他')
+          ? `<span style="font-size: 0.85em; color: var(--text-muted);">${q17OtherNoteMap[currentLang] || q17OtherNoteMap.zh}</span>`
+          : '';
         const thumbHtml = imgSrc
           ? `<img class="option-thumb" src="${imgSrc}" alt="${displayLabel}" loading="lazy" onerror="this.style.display='none'">`
           : '';
@@ -1753,7 +1733,7 @@
               <div class="option-meta">
                 <div class="option-label-wrap">
                   ${medal}
-                  <span>${displayLabel}</span>
+                  <span>${displayLabel}${extraNote}</span>
                 </div>
                 <span class="option-stat"><strong>${count.toLocaleString()}</strong> ${votesText} (${pct}%)</span>
               </div>
@@ -1764,6 +1744,7 @@
           </div>
         `;
       }).join('');
+
 
       const playLabelMap = {
         zh: '語音影片',
@@ -1933,6 +1914,11 @@
       const votesText = dict.votesUnit || '票';
       const correctText = dict.correctLabel || '✓ 正解';
 
+      const MOST_MISSED_INDICES = [24]; // 👈 換成最多人錯的題號（並列可寫 [25, 26]）
+      const missedBadgeHtml = MOST_MISSED_INDICES.includes(q.index)
+        ? `<span style="display:inline-flex;align-items:center;margin-left:8px;padding:2px 9px;border-radius:999px;background:rgba(224,82,82,0.18);border:1px solid rgba(224,82,82,0.5);color:#ff8a8a;font-size:0.78rem;font-weight:700;vertical-align:middle;">${dict.mostMissedBadge || '🔥 最多人答錯'}</span>`
+        : '';
+
       const rawAns = QUIZ_ANSWERS[q.index];
       const answerSet = new Set(
         (Array.isArray(rawAns) ? rawAns : rawAns ? [rawAns] : []).map(normKey)
@@ -1972,13 +1958,14 @@
       return `
         <article class="question-card">
           <div class="question-header">
-            <div class="question-title">${tTitle(q)}</div>
+            <div class="question-title">${tTitle(q)}${missedBadgeHtml}</div>
             <div class="question-total">${totalVotes.toLocaleString()} ${votesText}</div>
           </div>
           <div class="option-rows">${rowsHtml}</div>
         </article>
       `;
     }
+
 
     function renderSingleQuestion(q) {
       const dict = { ...i18n.zh, ...(i18n[currentLang] || {}) };
