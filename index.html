@@ -1269,8 +1269,6 @@
 
   <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">↑</button>
 
-  <script src="data.js"></script>
-
   <script>
     const i18n = {
       zh: {
@@ -1395,6 +1393,7 @@
       draw();
     })();
 
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwLp-Jv_RQ0i0AA8-J8DtbAahY4BdKI_kkrjfsHIrku-PZwE_IdICRcJJ-A993w4Od8GA/exec';
     const IS_RESULTS_OPEN = true; //chage to true / false
 
     function applyResultsVisibility() {
@@ -1417,6 +1416,7 @@
     }
     applyResultsVisibility();
 
+    let surveyData = null;
     let overviewAnimated = false;
     let currentLang = 'zh';
 
@@ -1510,11 +1510,17 @@
       observer.observe(overviewEl);
     }
 
-    function loadSurveyData() {
-      syncTranslationsFromAPI();
-      renderOverview();
+    async function loadSurveyData() {
+      try {
+        const res = await fetch(API_URL);
+        if (!res.ok) throw new Error('HTTP error ' + res.status);
+        surveyData = await res.json();
+        syncTranslationsFromAPI();
+        renderOverview();
+      } catch (err) {
+        console.error('無法載入問卷資料：', err);
+      }
     }
-
 
     function normKey(str) {
       return String(str || '').replace(/\s+/g, ' ').trim();
